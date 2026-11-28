@@ -1,35 +1,25 @@
 <p align="center">
-  <img src="media/coresec-ai-wallpaper-desktop.jpeg" alt="CORESEC AI — cyberpunk key art: a hacker astronaut floating in orbit around a 'DATA HAVEN' station amid drifting servers and circuit boards, with the death-metal 'Coresec AI' logo and the taglines 'Unholy Pentest', 'offerings to the Kali' and 'summoned from the depths of the OODA abyss · mmxxvi'." width="880">
 </p>
 
 <p align="center">
-  <a href="https://github.com/irraz/coresec-ai/releases/latest">
-    <img src="https://img.shields.io/github/v/release/irraz/coresec-ai?style=for-the-badge&label=version&color=b03a3a&labelColor=0a0a0a" alt="Latest release">
+  <a href="https://github.com/JavierArevaloGuirado/coresec-ai/releases/latest">
+    <img src="https://img.shields.io/github/v/release/JavierArevaloGuirado/coresec-ai?style=for-the-badge&label=version&color=b03a3a&labelColor=0a0a0a" alt="Latest release">
   </a>
+  <a href="https://deepwiki.com/JavierArevaloGuirado/coresec-ai"><img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki"></a>
   &nbsp;
-  <a href="https://irraz.github.io/coresec-ai/">
-    <img src="https://img.shields.io/badge/website-irraz.github.io%2Fcoresec--ai-b03a3a?style=for-the-badge&labelColor=0a0a0a" alt="Website">
-  </a>
   &nbsp;
-  <a href="https://deepwiki.com/irraz/coresec-ai">
-    <img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki">
-  </a>
-  &nbsp;
-  <a href="https://discord.gg/AqDmcXp3c">
-    <img src="https://img.shields.io/badge/discord-join-b03a3a?style=for-the-badge&logo=discord&logoColor=white&labelColor=0a0a0a" alt="Discord">
-  </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/irraz/coresec-ai/actions/workflows/security.yml">
-    <img src="https://github.com/irraz/coresec-ai/workflows/Security%20Pipeline/badge.svg" alt="Security Pipeline">
+  <a href="https://github.com/JavierArevaloGuirado/coresec-ai/actions/workflows/security.yml">
+    <img src="https://github.com/JavierArevaloGuirado/coresec-ai/workflows/Security%20Pipeline/badge.svg" alt="Security Pipeline">
   </a>
   &nbsp;
-  <a href="https://github.com/irraz/coresec-ai/actions/workflows/pr-checks.yml">
-    <img src="https://github.com/irraz/coresec-ai/workflows/PR%20Quality%20Checks/badge.svg" alt="PR Checks">
+  <a href="https://github.com/JavierArevaloGuirado/coresec-ai/actions/workflows/pr-checks.yml">
+    <img src="https://github.com/JavierArevaloGuirado/coresec-ai/workflows/PR%20Quality%20Checks/badge.svg" alt="PR Checks">
   </a>
   &nbsp;
-  <a href="https://github.com/irraz/coresec-ai/security/code-scanning">
+  <a href="https://github.com/JavierArevaloGuirado/coresec-ai/security/code-scanning">
     <img src="https://img.shields.io/badge/CodeQL-enabled-success?style=flat-square&logo=github" alt="CodeQL">
   </a>
   &nbsp;
@@ -222,7 +212,6 @@ The README is intentionally short. The detail lives under [`docs/`](docs/):
 
 | Topic | Doc |
 | --- | --- |
-| Project website | [irraz.github.io/coresec-ai](https://irraz.github.io/coresec-ai/) |
 | Every `.env` variable, AWS creds, local Ollama inference | [`docs/configuration.md`](docs/configuration.md) |
 | Driving a pentest (TUI, MCP client, raw HTTP), the Juice Shop lab, clean restarts | [`docs/usage.md`](docs/usage.md) |
 | The no-guardrails model, opt-in scope-guard, MCP inbound token | [`docs/security.md`](docs/security.md) |
@@ -270,8 +259,6 @@ in [`docs/lyrics.md`](docs/lyrics.md)) — a nod to the project's death-metal ba
     <img src="media/coresec-ai-logo-transparent.png" alt="Transparent logo (stickers / shirts)" height="150">
   </a>
   &nbsp;&nbsp;
-  <a href="media/coresec-ai-wallpaper-desktop.jpeg">
-    <img src="media/coresec-ai-wallpaper-desktop.jpeg" alt="Desktop wallpaper" height="150">
   </a>
   &nbsp;&nbsp;
   <a href="media/coresec-ai-wallpaper-mobile.jpeg">

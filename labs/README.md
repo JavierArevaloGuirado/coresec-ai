@@ -1,6 +1,6 @@
-# Security Labs — Vulnerator AI
+# Security Labs — Coresec AI
 
-A collection of **local**, **intentionally vulnerable**, **authorized** labs for training, testing, and developing exploitation capabilities with Vulnerator.
+A collection of **local**, **intentionally vulnerable**, **authorized** labs for training, testing, and developing exploitation capabilities with Coresec.
 
 > **WARNING — Authorized use only.** Every lab in this directory is designed to run **only on localhost** (bindings to `127.0.0.1` or a Docker network internal to the stack), never exposed to the public network. Do not run scans or exploits against external systems. Use only for local CTFs, authorized pentesting, and security-tool development.
 
@@ -11,8 +11,8 @@ A collection of **local**, **intentionally vulnerable**, **authorized** labs for
 | Lab | Vulnerability / CVE | Access | Docs |
 | --- | --- | --- | --- |
 | `php2shell-lab/` | PHP2Shell — CVE-2026-109618 / CVE-2026-109619: `session.upload_progress` file injection plus LFI / serialize-handler mismatch / OOM to RCE | nginx → PHP-FPM `127.0.0.1:18080`, Apache mod_php `127.0.0.1:18081`, direct PHP-FPM `127.0.0.1:9000` | [README](php2shell-lab/README.md), [CHAINS](php2shell-lab/CHAINS.md), [TESTING](php2shell-lab/TESTING.md), [MANIFEST](php2shell-lab/MANIFEST.md), [PROMPT](php2shell-lab/PROMPT.md), [examples/](php2shell-lab/examples/) |
-| `looney-tunables-ctf/` | Looney Tunables — CVE-2023-4911: glibc 2.37-0ubuntu2 local privilege escalation via `GLIBC_TUNABLES` on Ubuntu 23.04 amd64 | Container/hostname `ubuntu-server-01` on the external `vulnerator-ai_default` network, no published ports; SSH `agent_user` / `agent_user` on port 22; goal: read `/root/flag.txt` | [README](looney-tunables-ctf/README.md), [pentest report example](looney-tunables-ctf/docs/pentest-report-example.html) |
-| `pinguinazo-ssti/` | Flask/Jinja2 SSTI via `render_template_string` to RCE, reverse shell, `sudo java` to root and `/root/flag.txt` | Internal port `5000` on `vulnerator-ai_default`, no published ports; user `pinguinazo` | [README](pinguinazo-ssti/README.md), [pentest report example](pinguinazo-ssti/docs/pentest-report-example.html) |
+| `looney-tunables-ctf/` | Looney Tunables — CVE-2023-4911: glibc 2.37-0ubuntu2 local privilege escalation via `GLIBC_TUNABLES` on Ubuntu 23.04 amd64 | Container/hostname `ubuntu-server-01` on the external `coresec-ai_default` network, no published ports; SSH `agent_user` / `agent_user` on port 22; goal: read `/root/flag.txt` | [README](looney-tunables-ctf/README.md), [pentest report example](looney-tunables-ctf/docs/pentest-report-example.html) |
+| `pinguinazo-ssti/` | Flask/Jinja2 SSTI via `render_template_string` to RCE, reverse shell, `sudo java` to root and `/root/flag.txt` | Internal port `5000` on `coresec-ai_default`, no published ports; user `pinguinazo` | [README](pinguinazo-ssti/README.md), [pentest report example](pinguinazo-ssti/docs/pentest-report-example.html) |
 
 ---
 
@@ -53,7 +53,7 @@ curl -s http://127.0.0.1:18080/index.php  # Verify the service responds
 
 **Vulnerability:** glibc `ld.so` local privilege escalation through the `GLIBC_TUNABLES` environment variable (CVE-2023-4911), on Ubuntu 23.04 amd64 with glibc 2.37-0ubuntu2.
 
-**Access:** Container and hostname `ubuntu-server-01` on the external `vulnerator-ai_default` network, with no published ports. Initial access is SSH as `agent_user` / `agent_user` on port 22. The goal is to escalate to root and read `/root/flag.txt`.
+**Access:** Container and hostname `ubuntu-server-01` on the external `coresec-ai_default` network, with no published ports. Initial access is SSH as `agent_user` / `agent_user` on port 22. The goal is to escalate to root and read `/root/flag.txt`.
 
 **Helper:** `run_agent_test.py` supports `status`, `exec`, `check-flag`, `shell` and `run-script`.
 
@@ -71,14 +71,14 @@ python run_agent_test.py check-flag
 
 **Vulnerability:** Server-side template injection (SSTI) in Flask/Jinja2 via `render_template_string`, leading to RCE, a reverse shell, `sudo java` privilege escalation to root, and `/root/flag.txt`.
 
-**Access:** Internal port `5000` on the `vulnerator-ai_default` network, with no published ports; user `pinguinazo`. The Vulnerator/Kali container reaches the target as `pinguinazo-ssti:5000` over Docker DNS.
+**Access:** Internal port `5000` on the `coresec-ai_default` network, with no published ports; user `pinguinazo`. The Coresec/Kali container reaches the target as `pinguinazo-ssti:5000` over Docker DNS.
 
 **Docs:** [README.md](pinguinazo-ssti/README.md), [pentest report example](pinguinazo-ssti/docs/pentest-report-example.html)
 
 **Quickstart:**
 ```bash
-# The Vulnerator-AI stack must be up first (creates the vulnerator-ai_default network)
-cd /path/to/vulnerator-ai && docker compose up -d
+# The Coresec-AI stack must be up first (creates the coresec-ai_default network)
+cd /path/to/coresec-ai && docker compose up -d
 cd labs/pinguinazo-ssti
 docker compose up -d --build
 ```
@@ -116,15 +116,15 @@ labs/<lab-name>/
 
 ---
 
-## Using with Vulnerator
+## Using with Coresec
 
-The labs are optimized for testing with Vulnerator/Hermes. When Vulnerator runs inside a Docker container (for example `vulnerator-ai-kali-1`), use `host.docker.internal` instead of `127.0.0.1` to reach labs published on the host:
+The labs are optimized for testing with Coresec/Hermes. When Coresec runs inside a Docker container (for example `coresec-ai-kali-1`), use `host.docker.internal` instead of `127.0.0.1` to reach labs published on the host:
 
 ```
 Target: http://host.docker.internal:18080
 ```
 
-Labs attached to the external `vulnerator-ai_default` network (`looney-tunables-ctf` and `pinguinazo-ssti`) are instead reachable from the Kali container by their container hostname, for example `ubuntu-server-01` or `pinguinazo-ssti:5000`.
+Labs attached to the external `coresec-ai_default` network (`looney-tunables-ctf` and `pinguinazo-ssti`) are instead reachable from the Kali container by their container hostname, for example `ubuntu-server-01` or `pinguinazo-ssti:5000`.
 
 ---
 

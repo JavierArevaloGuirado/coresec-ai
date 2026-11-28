@@ -1,14 +1,14 @@
 """caido-director — re-enacts in the Caido UI the actions Hermes performs via the API.
 
 Hermes drives Caido through its API (``caido_*`` tools), so its interface does not "move" on its
-own. This controller listens to the vulnerator-web event stream (``/api/stream``) and, for each
+own. This controller listens to the coresec-web event stream (``/api/stream``) and, for each
 Caido action the agent takes, REPLAYS that action on a real instance of the Caido UI (headed
 Chromium, visible over noVNC): it opens the corresponding tab, types the HTTPQL filter, opens the
 packet/session, etc. The DATA is real (the agent's); the "walkthrough" of the UI is choreographed
 by this director — automatically, without human intervention.
 
 Connection: Playwright ``connect_over_cdp`` to the local headed Chromium (127.0.0.1:9223), driving
-the page that shows the Caido UI (served pre-authenticated by vulnerator-web).
+the page that shows the Caido UI (served pre-authenticated by coresec-web).
 """
 
 from __future__ import annotations
@@ -25,10 +25,10 @@ import urllib.request
 
 from playwright.sync_api import sync_playwright
 
-GUI = os.environ.get("GUI_BASE", "http://vulnerator-web:9100").rstrip("/")
-CAIDO_UI = os.environ.get("CAIDO_UI_URL", "http://vulnerator-web:7001/")
-USER = os.environ.get("VULNERATOR_WEB_USER", "admin")
-PW = os.environ.get("VULNERATOR_WEB_PASSWORD", "vulnerator")
+GUI = os.environ.get("GUI_BASE", "http://coresec-web:9100").rstrip("/")
+CAIDO_UI = os.environ.get("CAIDO_UI_URL", "http://coresec-web:7001/")
+USER = os.environ.get("CORESEC_WEB_USER", "admin")
+PW = os.environ.get("CORESEC_WEB_PASSWORD", "coresec")
 CDP = os.environ.get("CDP_URL", "http://127.0.0.1:9223")
 STEP = float(os.environ.get("CAIDO_DIRECTOR_STEP", "1.4"))  # base pause between micro-actions
 
@@ -63,7 +63,7 @@ def _is_stageable(ev: dict) -> bool:
 
 
 def sse_loop() -> None:
-    """Read vulnerator-web's SSE and enqueue the stageable tool-calls (see _is_stageable)."""
+    """Read coresec-web's SSE and enqueue the stageable tool-calls (see _is_stageable)."""
     auth = base64.b64encode(("%s:%s" % (USER, PW)).encode()).decode()
     after = None
     while True:

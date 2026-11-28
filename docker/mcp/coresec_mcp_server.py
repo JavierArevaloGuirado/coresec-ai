@@ -1,4 +1,4 @@
-"""Servidor `vulnerator-mcp` — front door MCP sobre la API de runs de Hermes (`:8642`).
+"""Servidor `coresec-mcp` — front door MCP sobre la API de runs de Hermes (`:8642`).
 
 Este proceso es el SERVIDOR MCP que CONSUMEN los clientes externos (Claude Code / Kiro en
 locally via stdio; remote/containerized consumers such as BugTraceAI via streamable-HTTP).
@@ -24,8 +24,8 @@ Transportes (uno/una imagen, dos modos, design §6):
   - stdio (default de proceso): ruta local recomendada de superficie-cero (sin listener, sin
     token, sin puerto). El cliente arranca el proceso (``docker run -i``).
   - streamable-http: para consumidores in-docker/remotos. FAIL-CLOSED en el token de entrada
-    (``VULNERATOR_MCP_INBOUND_TOKEN``): it does NOT start without it. Bound internally to the docker network; no
-    host publication by default (see the vulnerator-mcp service in docker-compose.yml).
+    (``CORESEC_MCP_INBOUND_TOKEN``): it does NOT start without it. Bound internally to the docker network; no
+    host publication by default (see the coresec-mcp service in docker-compose.yml).
 """
 
 from __future__ import annotations
@@ -73,17 +73,17 @@ from mcp_tool_logic import (
 from mcp.server.fastmcp import Context, FastMCP
 
 # --- Environment configuration (overridable; safe defaults) ---------------
-HOST = os.environ.get("VULNERATOR_MCP_HOST", "0.0.0.0")
-PORT = int(os.environ.get("VULNERATOR_MCP_PORT", "8700"))
+HOST = os.environ.get("CORESEC_MCP_HOST", "0.0.0.0")
+PORT = int(os.environ.get("CORESEC_MCP_PORT", "8700"))
 # URL del hop upstream a Hermes. En compose se alcanza por DNS de servicio (ooda-agent).
 HERMES_API_BASE_URL = os.environ.get("HERMES_API_BASE_URL", "http://ooda-agent:8642")
 # Upstream PASS-THROUGH Bearer (a second secret is NOT minted for the hop to :8642).
 HERMES_API_SERVER_KEY = os.environ.get("HERMES_API_SERVER_KEY", "")
 # Transporte: stdio (default de proceso) | streamable-http (lo fija el servicio opt-in).
-TRANSPORT = os.environ.get("VULNERATOR_MCP_TRANSPORT", "stdio")
-# Token de ENTRADA (hop 2: clientes -> vulnerator-mcp). OBLIGATORIO en streamable-http
+TRANSPORT = os.environ.get("CORESEC_MCP_TRANSPORT", "stdio")
+# Token de ENTRADA (hop 2: clientes -> coresec-mcp). OBLIGATORIO en streamable-http
 # (fail-closed). Distinto de HERMES_API_SERVER_KEY: protege otra frontera (§8.3).
-INBOUND_TOKEN = os.environ.get("VULNERATOR_MCP_INBOUND_TOKEN", "")
+INBOUND_TOKEN = os.environ.get("CORESEC_MCP_INBOUND_TOKEN", "")
 
 # DEDICATED health route (exact): the MCP endpoint is mounted at "/", so the carve-out of
 # auth de entrada es SOLO para esta ruta exacta, nunca un prefijo (§8.2).
@@ -92,7 +92,7 @@ HEALTH_PATH = "/healthz"
 # The MCP endpoint is mounted at the root so the service URL needs no path (same
 # que kali-mcp).
 mcp = FastMCP(
-    "vulnerator-mcp",
+    "coresec-mcp",
     host=HOST,
     port=PORT,
     streamable_http_path="/",
@@ -417,7 +417,7 @@ def _build_authenticated_app(inbound_token: str) -> Any:
       the healthcheck does NOT probe "/" (that is the MCP endpoint; leaving it open would expose the
       unauthenticated MCP surface). It is the ONLY middleware carve-out (exact match).
     - Bearer middleware: every request must carry
-      ``Authorization: Bearer <VULNERATOR_MCP_INBOUND_TOKEN>``; cualquier otra cosa -> 401. La
+      ``Authorization: Bearer <CORESEC_MCP_INBOUND_TOKEN>``; cualquier otra cosa -> 401. La
       comparison is constant-time (``hmac.compare_digest``, as
       ``artifact_http._token_ok``). El carve-out es la ruta EXACTA ``/healthz`` (nunca un
       prefijo: "/" es el endpoint MCP y debe quedar autenticado).
@@ -429,7 +429,7 @@ def _build_authenticated_app(inbound_token: str) -> Any:
     app = mcp.streamable_http_app()
 
     async def _healthz(_request: Any) -> JSONResponse:
-        return JSONResponse({"status": "ok", "service": "vulnerator-mcp"})
+        return JSONResponse({"status": "ok", "service": "coresec-mcp"})
 
     app.router.routes.append(Route(HEALTH_PATH, _healthz, methods=["GET"]))
 
@@ -454,7 +454,7 @@ def _build_authenticated_app(inbound_token: str) -> Any:
 def main() -> None:
     """Selecciona el transporte y arranca el servidor.
 
-    - streamable-http: FAIL-CLOSED en VULNERATOR_MCP_INBOUND_TOKEN (sin token -> stderr +
+    - streamable-http: FAIL-CLOSED en CORESEC_MCP_INBOUND_TOKEN (sin token -> stderr +
       sys.exit(1), igual que artifact_http.make_server se niega sin KALI_ARTIFACTS_TOKEN).
       Luego sirve la app ASGI con el middleware Bearer (constante en tiempo) por delante.
     - stdio: superficie de red cero; no requiere token de entrada.
@@ -462,7 +462,7 @@ def main() -> None:
     if TRANSPORT == "streamable-http":
         if not INBOUND_TOKEN:
             sys.stderr.write(
-                "ERROR: VULNERATOR_MCP_INBOUND_TOKEN empty: the transport "
+                "ERROR: CORESEC_MCP_INBOUND_TOKEN empty: the transport "
                 "streamable-http NO arranca sin token de entrada (fail-closed). "
                 "Genera uno con 'openssl rand -hex 32' y ponlo en .env.\n"
             )

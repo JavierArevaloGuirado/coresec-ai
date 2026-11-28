@@ -64,11 +64,11 @@ Turn it on:
 
    **Kill-switch:** `SCOPE_ENFORCE=0` force-disables the guard even if the file says `enabled: true`.
 
-## The MCP inbound token (`vulnerator-mcp` over HTTP)
+## The MCP inbound token (`coresec-mcp` over HTTP)
 
-When the `vulnerator-mcp` streamable-HTTP service is reachable, it is **fail-closed** on
-`VULNERATOR_MCP_INBOUND_TOKEN` and every request must carry it as a Bearer. This gates **only** the
-*client → vulnerator-mcp* edge. It does **not** re-protect the pre-existing `:8642` exposure (that
+When the `coresec-mcp` streamable-HTTP service is reachable, it is **fail-closed** on
+`CORESEC_MCP_INBOUND_TOKEN` and every request must carry it as a Bearer. This gates **only** the
+*client → coresec-mcp* edge. It does **not** re-protect the pre-existing `:8642` exposure (that
 stays under its own `HERMES_API_SERVER_KEY` Bearer), and it is **not** a scope-guard — it controls
 *who can reach the trigger*, not *what the engine is allowed to touch*. The local **stdio** mode has
 no listener and needs no token.

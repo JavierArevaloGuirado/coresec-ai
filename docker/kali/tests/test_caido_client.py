@@ -878,7 +878,7 @@ def test_caido_project_vacio_usa_el_nombre_por_defecto(monkeypatch):
 
     monkeypatch.setenv("CAIDO_PROJECT", "")
     try:
-        assert importlib.reload(caido_client).PROJECT_NAME == "vulnerator"
+        assert importlib.reload(caido_client).PROJECT_NAME == "coresec"
     finally:
         monkeypatch.undo()
         importlib.reload(caido_client)

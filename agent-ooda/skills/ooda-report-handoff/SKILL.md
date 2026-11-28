@@ -2,7 +2,7 @@
 name: ooda-report-handoff
 description: Returns a structured, readable OODA summary to the operator when a cycle or run closes.
 version: 0.2.0
-author: vulnerator-ai
+author: coresec-ai
 license: MIT
 metadata:
   hermes:

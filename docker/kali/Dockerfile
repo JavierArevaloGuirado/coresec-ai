@@ -6,7 +6,7 @@
 #
 # Build (from the repo root):
 #   docker buildx build --platform linux/arm64,linux/amd64 \
-#     -f docker/kali/Dockerfile -t vulnerator-ai-kali:dev .
+#     -f docker/kali/Dockerfile -t coresec-ai-kali:dev .
 #
 # -----------------------------------------------------------------------------
 # Compatibilidad arm64

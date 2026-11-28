@@ -192,26 +192,26 @@ def _load_ooda_agent(compose_path: Path) -> dict:
 
 
 # Compose services for v2.0.0 (base, no overlays): the two MCPs + ooda-agent + the
-# vulnerator-mcp/web stack and Caido. `web`-profiled: they only start with `--profile web`.
+# coresec-mcp/web stack and Caido. `web`-profiled: they only start with `--profile web`.
 EXPECTED_COMPOSE_SERVICES = [
     "kali",
     "ooda-agent",
     "playwright-mcp",
-    "vulnerator-mcp",
-    "vulnerator-web",
+    "coresec-mcp",
+    "coresec-web",
     "browser-view",
     "caido-director",
     "caido-init",
     "caido",
 ]
 
-WEB_PROFILE_SERVICES = ["vulnerator-web", "browser-view", "caido-director"]
+WEB_PROFILE_SERVICES = ["coresec-web", "browser-view", "caido-director"]
 
 
 def test_compose_services_contract(compose_path: Path) -> None:
     services = _load_services(compose_path)
     assert set(services) == set(EXPECTED_COMPOSE_SERVICES), (
-        "the v2.0.0 compose has 9 services: the two MCPs, ooda-agent, vulnerator-mcp/web and Caido"
+        "the v2.0.0 compose has 9 services: the two MCPs, ooda-agent, coresec-mcp/web and Caido"
     )
     for svc in WEB_PROFILE_SERVICES:
         assert services[svc].get("profiles") == ["web"], f"{svc} must have profiles ['web']"

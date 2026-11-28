@@ -1,6 +1,6 @@
-"""Trace store for the Vulnerator GUI (PURE STDLIB: ``sqlite3``).
+"""Trace store for the Coresec GUI (PURE STDLIB: ``sqlite3``).
 
-It is the durable memory of the ``vulnerator-web`` service and, at the same time, its event BUS:
+It is the durable memory of the ``coresec-web`` service and, at the same time, its event BUS:
 
   - ``sessions``: metadata of each Hermes session (title, source, tokens, cost, current
     OODA phase...). Includes delegated subagents (``parent_id``).

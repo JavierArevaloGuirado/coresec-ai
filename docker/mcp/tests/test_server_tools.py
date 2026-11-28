@@ -1,4 +1,4 @@
-"""Tests for the server TOOLS (`docker/mcp/vulnerator_mcp_server.py`).
+"""Tests for the server TOOLS (`docker/mcp/coresec_mcp_server.py`).
 
 Unlike `test_hermes_api_client`/`test_scope_fold` (SDK-free), this module DOES import
 the server, which imports `mcp` (FastMCP). That is why it is marked with
@@ -30,10 +30,10 @@ import pytest
 pytest.importorskip("mcp.server.fastmcp")  # without the 1.x SDK (or with mcp 2.x) the module is skipped
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
-sys.argv = ["vulnerator_mcp_server"]  # FastMCP must not see pytest's args
+sys.argv = ["coresec_mcp_server"]  # FastMCP must not see pytest's args
 
 import hermes_api_client as hac  # noqa: E402
-import vulnerator_mcp_server as srv  # noqa: E402
+import coresec_mcp_server as srv  # noqa: E402
 
 
 class _FakeClient:

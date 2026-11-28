@@ -97,10 +97,10 @@ def test_render_change_block_has_tag_and_revert():
     finding = {
         "title": "Backdoor user creado",
         "state": "confirmed",
-        "change": {"tag": "vulnerator-ai", "revert": "aws iam delete-user --user-name bd"},
+        "change": {"tag": "coresec-ai", "revert": "aws iam delete-user --user-name bd"},
     }
     md = report_gen.render_markdown("e", [finding])
-    assert "vulnerator-ai" in md
+    assert "coresec-ai" in md
     assert "aws iam delete-user --user-name bd" in md
 
 

@@ -4,7 +4,7 @@ This module talks to the OpenAI-compatible runs API served by Hermes
 (`nousresearch/hermes-agent`) on `:8642`. It contains NO pentest logic: it only translates the
 cinco operaciones del ciclo de vida (crear/estado/eventos/steer/stop) + `health` a
 HTTP calls, putting the PASS-THROUGH Bearer read from `HERMES_API_SERVER_KEY` on every
-request. The MCP wrapper (``vulnerator_mcp_server.py``) delegates here.
+request. The MCP wrapper (``coresec_mcp_server.py``) delegates here.
 
 Disciplina (igual que docker/kali/*):
   - DATO NO CONFIABLE: el objeto run, los eventos y todos sus campos (`delta`/`text`/
@@ -463,7 +463,7 @@ class HermesApiClient:
     @staticmethod
     def _warn(message: str) -> None:
         """Logs a single line to stderr; never interpolates large untrusted payloads."""
-        sys.stderr.write("[vulnerator-mcp] %s\n" % message)
+        sys.stderr.write("[coresec-mcp] %s\n" % message)
 
     def _request(self, method: str, path: str, *, json_body: Any = None,
                  extra_headers: Optional[dict[str, str]] = None) -> dict[str, Any]:

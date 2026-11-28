@@ -47,7 +47,7 @@ _SAFE_NAME = re.compile(r"[^A-Za-z0-9_.-]+")
 
 
 def _log(msg: str) -> None:
-    sys.stderr.write("[vulnerator-web] %s\n" % msg)
+    sys.stderr.write("[coresec-web] %s\n" % msg)
     sys.stderr.flush()
 
 

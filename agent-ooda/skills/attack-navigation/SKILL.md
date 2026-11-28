@@ -2,7 +2,7 @@
 name: attack-navigation
 description: Use MITRE ATT&CK as the LANGUAGE of the OODA loop — orient by tactics (what comes next) and tag every finding with its technique_id.
 version: 0.1.0
-author: vulnerator-ai
+author: coresec-ai
 license: MIT
 metadata:
   hermes:

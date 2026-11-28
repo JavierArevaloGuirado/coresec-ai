@@ -56,7 +56,7 @@ jobs:
           # .env, so supply inert placeholders: the check only validates that the
           # file interpolates and parses, it does not start the stack.
           HERMES_API_SERVER_KEY: ci-placeholder-hermes-key-000000000000
-          VULNERATOR_MCP_INBOUND_TOKEN: ci-placeholder-mcp-token-000000000000
+          CORESEC_MCP_INBOUND_TOKEN: ci-placeholder-mcp-token-000000000000
         run: docker compose config --quiet
 
       - name: Quick-fix comment rule

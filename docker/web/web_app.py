@@ -1,4 +1,4 @@
-"""vulnerator-web — the Vulnerator-AI web GUI (thin Starlette layer over pure modules).
+"""coresec-web — the Coresec-AI web GUI (thin Starlette layer over pure modules).
 
 Serves an operator console (``static/``) and its API:
 
@@ -19,13 +19,13 @@ Serves an operator console (``static/``) and its API:
 OBSERVER by design: it reads the Hermes sessions API and the Caido history and displays them; it
 does not drive or stop runs. The ONLY action it can start, on operator demand, is generating the
 formal report ("Generate report" button -> POST /api/report); it is disabled with
-VULNERATOR_WEB_ALLOW_TRIGGER=0 (console in observe-only mode). The logic lives in pure-stdlib
+CORESEC_WEB_ALLOW_TRIGGER=0 (console in observe-only mode). The logic lives in pure-stdlib
 modules (``event_model``, ``trace_store``, ``poc_replay``, ``ooda_parse``) covered by
 tests; here there is only HTTP, auth and wiring.
 
 Security:
   - Mandatory Basic auth (constant-time comparison); FAIL-CLOSED: the process does not
-    start without ``VULNERATOR_WEB_PASSWORD`` nor without ``HERMES_API_SERVER_KEY``.
+    start without ``CORESEC_WEB_PASSWORD`` nor without ``HERMES_API_SERVER_KEY``.
   - Strict CSP (no inline scripts/styles), ``nosniff``, ``no-referrer``, no framing.
   - Everything coming from Hermes/Caido is UNTRUSTED DATA: it is returned as JSON and the
     frontend renders it as text, never as HTML.
@@ -78,12 +78,12 @@ class Settings:
     def __init__(self) -> None:
         self.hermes_url = _env("HERMES_API_BASE_URL", "http://ooda-agent:8642")
         self.hermes_key = _env("HERMES_API_SERVER_KEY")
-        self.user = _env("VULNERATOR_WEB_USER", "admin")
-        self.password = os.environ.get("VULNERATOR_WEB_PASSWORD", "")
-        self.db_path = _env("VULNERATOR_WEB_DB", "/data/vulnerator-web.db")
-        self.poc_dir = _env("VULNERATOR_WEB_POC_DIR", "/data/pocs")
-        self.poll = float(_env("VULNERATOR_WEB_POLL_SECONDS", "1.5") or 1.5)
-        self.caido_feed = _env("VULNERATOR_WEB_CAIDO_FEED", "1").lower() not in ("0", "false", "no", "off")
+        self.user = _env("CORESEC_WEB_USER", "admin")
+        self.password = os.environ.get("CORESEC_WEB_PASSWORD", "")
+        self.db_path = _env("CORESEC_WEB_DB", "/data/coresec-web.db")
+        self.poc_dir = _env("CORESEC_WEB_POC_DIR", "/data/pocs")
+        self.poll = float(_env("CORESEC_WEB_POLL_SECONDS", "1.5") or 1.5)
+        self.caido_feed = _env("CORESEC_WEB_CAIDO_FEED", "1").lower() not in ("0", "false", "no", "off")
         self.dashboard_port = _env("HERMES_DASHBOARD_PUBLIC_PORT", "9119")
         self.webapp_port = _env("HERMES_WEBAPP_PUBLIC_PORT", "9120")
         self.dashboard_internal = _env("HERMES_DASHBOARD_INTERNAL_URL", "http://ooda-agent:9119/")
@@ -99,31 +99,31 @@ class Settings:
         self.caido_proxy_port = _env("CAIDO_PROXY_PORT", "7001")
         self.dashboard_url = _env("HERMES_DASHBOARD_PUBLIC_URL")
         self.webapp_url = _env("HERMES_WEBAPP_PUBLIC_URL")
-        self.host = _env("VULNERATOR_WEB_HOST", "0.0.0.0")
-        self.port = int(_env("VULNERATOR_WEB_PORT", "9100") or 9100)
+        self.host = _env("CORESEC_WEB_HOST", "0.0.0.0")
+        self.port = int(_env("CORESEC_WEB_PORT", "9100") or 9100)
         # Background tasks (polling Hermes/Caido). Tests turn them off and feed the store.
         self.background = True
-        # Credential-free access (official): VULNERATOR_WEB_AUTH=0 disables Basic auth.
-        self.auth_enabled = _env("VULNERATOR_WEB_AUTH", "1").lower() not in ("0", "false", "no", "off")
+        # Credential-free access (official): CORESEC_WEB_AUTH=0 disables Basic auth.
+        self.auth_enabled = _env("CORESEC_WEB_AUTH", "1").lower() not in ("0", "false", "no", "off")
         # Report trigger (POST /api/report): it is the ONLY action the console can start
-        # against Hermes. ON by default; VULNERATOR_WEB_ALLOW_TRIGGER=0 disables it and leaves the
+        # against Hermes. ON by default; CORESEC_WEB_ALLOW_TRIGGER=0 disables it and leaves the
         # console in OBSERVE-ONLY mode (the "Generate report" button is hidden and the route returns 403).
-        self.allow_trigger = _env("VULNERATOR_WEB_ALLOW_TRIGGER", "1").lower() not in ("0", "false", "no", "off")
+        self.allow_trigger = _env("CORESEC_WEB_ALLOW_TRIGGER", "1").lower() not in ("0", "false", "no", "off")
         # Report: reads the engagement artifacts (severities.json / pentest-report.md) from the
         # shared kali-artifacts volume mounted here in read-only mode.
-        self.artifacts_dir = _env("VULNERATOR_WEB_ARTIFACTS_DIR", "/artifacts")
+        self.artifacts_dir = _env("CORESEC_WEB_ARTIFACTS_DIR", "/artifacts")
         # Engagement/client/operator of the report. EMPTY by default: no real data in the
         # code. The handler derives the engagement from the engagement_id of the findings; client and
         # operator only appear in the report if you define them (in your .env, git-ignored).
-        self.engagement = _env("VULNERATOR_WEB_ENGAGEMENT", "")
-        self.client = _env("VULNERATOR_WEB_CLIENT", "")
-        self.operator = _env("VULNERATOR_WEB_OPERATOR", "")
+        self.engagement = _env("CORESEC_WEB_ENGAGEMENT", "")
+        self.client = _env("CORESEC_WEB_CLIENT", "")
+        self.operator = _env("CORESEC_WEB_OPERATOR", "")
 
     def validate(self) -> list[str]:
         problems = []
         if self.auth_enabled and not self.password:
-            problems.append("VULNERATOR_WEB_PASSWORD empty: the GUI does not start without a credential (fail-closed). "
-                            "Use VULNERATOR_WEB_AUTH=0 to disable login explicitly.")
+            problems.append("CORESEC_WEB_PASSWORD empty: the GUI does not start without a credential (fail-closed). "
+                            "Use CORESEC_WEB_AUTH=0 to disable login explicitly.")
         if not self.hermes_key:
             problems.append("HERMES_API_SERVER_KEY empty: without it the Hermes API cannot be read.")
         return problems
@@ -272,7 +272,7 @@ class SecurityMiddleware:
                 return await resp(scope, receive, send_with_headers)
             resp = PlainTextResponse(
                 "Authentication required", status_code=401,
-                headers={"WWW-Authenticate": 'Basic realm="Vulnerator-AI", charset="UTF-8"'},
+                headers={"WWW-Authenticate": 'Basic realm="Coresec-AI", charset="UTF-8"'},
             )
             return await resp(scope, receive, send_with_headers)
         return await self.app(scope, receive, send_with_headers)
@@ -629,7 +629,7 @@ async def api_report_trigger(request: Request) -> Response:
     st = _state(request)
     settings = st.settings
     if not settings.allow_trigger:
-        return _bad("Report trigger disabled (VULNERATOR_WEB_ALLOW_TRIGGER=0): "
+        return _bad("Report trigger disabled (CORESEC_WEB_ALLOW_TRIGGER=0): "
                     "console in observe-only mode.", 403)
     if not settings.hermes_key:
         return _bad("missing HERMES_API_SERVER_KEY: cannot launch the report", 503)
@@ -795,7 +795,7 @@ def main() -> None:
     problems = settings.validate()
     if problems:
         for p in problems:
-            sys.stderr.write("[vulnerator-web] ERROR: %s\n" % p)
+            sys.stderr.write("[coresec-web] ERROR: %s\n" % p)
         sys.exit(2)
     import uvicorn
     uvicorn.run(create_app(settings), host=settings.host, port=settings.port,

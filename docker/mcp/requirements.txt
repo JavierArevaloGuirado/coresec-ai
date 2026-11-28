@@ -1,10 +1,10 @@
-# Manifiesto de dependencias de la imagen vulnerator-mcp. Es la fuente de verdad de lo
+# Manifiesto de dependencias de la imagen coresec-mcp. Es la fuente de verdad de lo
 # que se instala con pip en docker/mcp/Dockerfile. Componente FINO: envuelve la API de
 # runs of Hermes (:8642); it runs no pentest logic, so its dependency surface is
 # minimal (pure stdlib except for the three entries below).
 
 # SDK oficial de MCP (modelcontextprotocol/python-sdk). Lo usa el SERVIDOR
-#   vulnerator-mcp (docker/mcp/vulnerator_mcp_server.py: FastMCP + transportes
+#   coresec-mcp (docker/mcp/coresec_mcp_server.py: FastMCP + transportes
 #   stdio / streamable-HTTP) que consumen los clientes externos (Claude Code, Kiro,
 #   BugTraceAI).
 #

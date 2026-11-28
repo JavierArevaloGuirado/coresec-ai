@@ -1,4 +1,4 @@
-"""SYNTHETIC Hermes session for the vulnerator-web tests.
+"""SYNTHETIC Hermes session for the coresec-web tests.
 
 Exact shape of ``GET /api/sessions/{id}/messages`` (hermes-agent 0.23): ``id``, ``role``,
 ``content``, ``tool_calls`` (JSON string), ``tool_call_id``, ``tool_name``, ``timestamp``,

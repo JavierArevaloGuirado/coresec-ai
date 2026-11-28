@@ -1,6 +1,6 @@
-# pinguinazo-ssti — SSTI reverse-shell lab for Vulnerator-AI
+# pinguinazo-ssti — SSTI reverse-shell lab for Coresec-AI
 #
-# Connects to vulnerator-ai_default so the kali container can:
+# Connects to coresec-ai_default so the kali container can:
 #   1. Reach the Flask app on :5000 (SSTI exploitation)
 #   2. Receive the reverse shell callback from the target
 #
@@ -17,7 +17,7 @@ services:
     hostname: pinguinazo-ssti
 
     networks:
-      - vulnerator-ai
+      - coresec-ai
 
     # No published ports — internal network only.
     # Kali reaches it as pinguinazo-ssti:5000 via Docker DNS.
@@ -36,6 +36,6 @@ services:
     restart: "no"
 
 networks:
-  vulnerator-ai:
+  coresec-ai:
     external: true
-    name: vulnerator-ai_default
+    name: coresec-ai_default

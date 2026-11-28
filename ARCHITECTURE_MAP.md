@@ -1,4 +1,4 @@
-# ARCHITECTURE_MAP.md — verifiable map of vulnerator-ai
+# ARCHITECTURE_MAP.md — verifiable map of coresec-ai
 
 > **How to read this map.**
 >
@@ -34,7 +34,7 @@ citations from the README and the design; the details are in the following secti
       │ docker compose exec               │ MCP (stdio or streamable-HTTP)
       ▼                                   ▼
 ┌─────────────────────────────┐   ┌──────────────────────────┐
-│          ooda-agent         │   │     vulnerator-mcp       │
+│          ooda-agent         │   │     coresec-mcp       │
 │  Hermes = OODA brain        │◄──┤  front door :8700        │
 │  model.default              │   │  6 tools (section 6)     │
 │  mistral-large-4-0          │   └───────────┬──────────────┘
@@ -53,7 +53,7 @@ citations from the README and the design; the details are in the following secti
           ▼
    ┌──────────────┐        ┌──────────────────────────────┐
    │ caido :8080  │        │ observables (profile `web`)  │
-   │ proxy/Replay │        │ vulnerator-web :9100         │
+   │ proxy/Replay │        │ coresec-web :9100         │
    │ HTTPQL       │        │ browser-view :6080           │
    └──────────────┘        │ caido-director :6090         │
                            └──────────────────────────────┘
@@ -147,7 +147,7 @@ Hermes is an **MCP client** of two servers; there is no core, API or UI in betwe
 - Waits for kali and playwright-mcp with `service_healthy`
   (`docker-compose.yml:275`, `docker-compose.yml:277`, `docker-compose.yml:280`).
 
-The HTTP runs API that wraps `vulnerator-mcp` is documented in `docs/http-api.md:1`;
+The HTTP runs API that wraps `coresec-mcp` is documented in `docs/http-api.md:1`;
 the Bearer is `HERMES_API_SERVER_KEY` (`docs/http-api.md:19`) and the runs endpoint is
 `POST /v1/runs` (`docs/http-api.md:55`).
 
@@ -194,20 +194,20 @@ native toolset (`docker-compose.yml:291`).
   `browser-view` over CDP (`docker-compose.web.yml:1`).
 - The web front and its skill: `docs/design.md:100` and `docs/design.md:104`.
 
-## 6. MCP vulnerator-mcp (6 tools)
+## 6. MCP coresec-mcp (6 tools)
 
-Thin MCP front door over the Hermes runs API (`docker/mcp/vulnerator_mcp_server.py:1`).
+Thin MCP front door over the Hermes runs API (`docker/mcp/coresec_mcp_server.py:1`).
 It wraps —does not replace— the HTTP API: it exposes **only** the lifecycle of a run.
 
-- FastMCP in `docker/mcp/vulnerator_mcp_server.py:94`; port 8700
-  (`docker/mcp/vulnerator_mcp_server.py:77`) and upstream http://ooda-agent (port 8642)
-  (`docker/mcp/vulnerator_mcp_server.py:79`).
+- FastMCP in `docker/mcp/coresec_mcp_server.py:94`; port 8700
+  (`docker/mcp/coresec_mcp_server.py:77`) and upstream http://ooda-agent (port 8642)
+  (`docker/mcp/coresec_mcp_server.py:79`).
 - Transport `stdio` (default) or `streamable-http`
-  (`docker/mcp/vulnerator_mcp_server.py:83`); fail-closed on the inbound token
-  (`docker/mcp/vulnerator_mcp_server.py:86`); dedicated health path `/healthz`
-  (`docker/mcp/vulnerator_mcp_server.py:90`).
+  (`docker/mcp/coresec_mcp_server.py:83`); fail-closed on the inbound token
+  (`docker/mcp/coresec_mcp_server.py:86`); dedicated health path `/healthz`
+  (`docker/mcp/coresec_mcp_server.py:90`).
 - All tools are `async` and offload the blocking HTTP call to a thread
-  (`docker/mcp/vulnerator_mcp_server.py:105`).
+  (`docker/mcp/coresec_mcp_server.py:105`).
 - Thin SDK-free client of :8642: `HermesApiClient`
   (`docker/mcp/hermes_api_client.py:377`), with `create_run`
   (`docker/mcp/hermes_api_client.py:492`), `get_run`, `steer_run`, `stop_run` and
@@ -217,7 +217,7 @@ It wraps —does not replace— the HTTP API: it exposes **only** the lifecycle 
   (`docker/mcp/mcp_tool_logic.py:113`).
 - The 6 tools, with their exact line, are in **Annex A** (section 11); the one-to-one
   mapping with the API is in `docs/usage.md:25`.
-- Compose service `vulnerator-mcp` (`docker-compose.yml:334`): build
+- Compose service `coresec-mcp` (`docker-compose.yml:334`): build
   (`docker-compose.yml:351`), upstream (`docker-compose.yml:360`), inbound token
   (`docker-compose.yml:367`), transport (`docker-compose.yml:368`), internal port
   (`docker-compose.yml:371`), `depends_on: ooda-agent` (`docker-compose.yml:380`) and
@@ -228,7 +228,7 @@ It wraps —does not replace— the HTTP API: it exposes **only** the lifecycle 
   `docker/mcp/Dockerfile:32`, `docker/mcp/Dockerfile:33`),
   `EXPOSE 8700` (`docker/mcp/Dockerfile:45`) and entrypoint (`docker/mcp/Dockerfile:60`).
 - The default entrypoint is stdio (`docker/mcp/entrypoint.sh:25`) and exec
-  `vulnerator_mcp_server.py` (`docker/mcp/entrypoint.sh:34`).
+  `coresec_mcp_server.py` (`docker/mcp/entrypoint.sh:34`).
 - Inbound token documented in `docs/security.md:67`; the wrapper is not a guard
   (`docs/security.md:76`).
 
@@ -258,16 +258,16 @@ are in **Annex B** (section 12). Profiles and volumes:
 | --- | --- | --- |
 | Services | 9 | `docker-compose.yml:24` |
 | Named volumes | 4 | `docker-compose.yml:665` |
-| `web` profile | `vulnerator-web`, `browser-view`, `caido-director` | `docker-compose.yml:427`, `docker-compose.yml:509`, `docker-compose.yml:549` |
+| `web` profile | `coresec-web`, `browser-view`, `caido-director` | `docker-compose.yml:427`, `docker-compose.yml:509`, `docker-compose.yml:549` |
 | Network | a single internal compose network (DNS by service name) | `docker-compose.yml:289` |
 | `kali` publishes | 8900 (MCP) | `docker-compose.yml:108` |
 | `ooda-agent` publishes | 8642, 9119, 9120 | `docker-compose.yml:264` |
-| `vulnerator-web` publishes | 9100 and 7010 | `docker-compose.yml:470` |
+| `coresec-web` publishes | 9100 and 7010 | `docker-compose.yml:470` |
 | `browser-view` publishes | 6080 | `docker-compose.yml:523` |
 | `caido-director` publishes | 6090 | `docker-compose.yml:559` |
 | `playwright-mcp` | does NOT publish | `docker-compose.yml:331` |
-| `vulnerator-mcp` | does NOT publish by default | `docker-compose.yml:372` |
-| `caido` | does NOT publish (vulnerator-web serves its UI) | `docker-compose.yml:651` |
+| `coresec-mcp` | does NOT publish by default | `docker-compose.yml:372` |
+| `caido` | does NOT publish (coresec-web serves its UI) | `docker-compose.yml:651` |
 
 - `kali` healthcheck TCP to 8900 (`docker-compose.yml:112`) and `ooda-agent` waits for
   `service_healthy` (`docker-compose.yml:277`).
@@ -361,16 +361,16 @@ decorator is on the previous line). Source: AST of each server, without importin
 | `caido_intercept` | `docker/kali/kali_mcp_server.py:1302` |
 | `caido_proxy` | `docker/kali/kali_mcp_server.py:1416` |
 
-### 11.2 vulnerator-mcp (6 tools)
+### 11.2 coresec-mcp (6 tools)
 
 | Tool | File:line |
 | --- | --- |
-| `start_pentest` | `docker/mcp/vulnerator_mcp_server.py:122` |
-| `get_run_status` | `docker/mcp/vulnerator_mcp_server.py:175` |
-| `stream_run_events` | `docker/mcp/vulnerator_mcp_server.py:198` |
-| `steer_run` | `docker/mcp/vulnerator_mcp_server.py:350` |
-| `stop_run` | `docker/mcp/vulnerator_mcp_server.py:373` |
-| `health` | `docker/mcp/vulnerator_mcp_server.py:393` |
+| `start_pentest` | `docker/mcp/coresec_mcp_server.py:122` |
+| `get_run_status` | `docker/mcp/coresec_mcp_server.py:175` |
+| `stream_run_events` | `docker/mcp/coresec_mcp_server.py:198` |
+| `steer_run` | `docker/mcp/coresec_mcp_server.py:350` |
+| `stop_run` | `docker/mcp/coresec_mcp_server.py:373` |
+| `health` | `docker/mcp/coresec_mcp_server.py:393` |
 
 The `playwright-mcp` tools do not live in this repo: the external image
 `mcr.microsoft.com/playwright/mcp` exposes them (`docker-compose.yml:298`), registered as the `playwright`
@@ -387,8 +387,8 @@ Format: `| key | docker-compose.yml:line |`. Source: parsed `docker-compose.yml`
 | `kali` | `docker-compose.yml:25` |
 | `ooda-agent` | `docker-compose.yml:120` |
 | `playwright-mcp` | `docker-compose.yml:291` |
-| `vulnerator-mcp` | `docker-compose.yml:334` |
-| `vulnerator-web` | `docker-compose.yml:397` |
+| `coresec-mcp` | `docker-compose.yml:334` |
+| `coresec-web` | `docker-compose.yml:397` |
 | `browser-view` | `docker-compose.yml:492` |
 | `caido-director` | `docker-compose.yml:535` |
 | `caido-init` | `docker-compose.yml:571` |
@@ -401,7 +401,7 @@ Format: `| key | docker-compose.yml:line |`. Source: parsed `docker-compose.yml`
 | `hermes-data` | `docker-compose.yml:668` |
 | `kali-artifacts` | `docker-compose.yml:671` |
 | `caido-data` | `docker-compose.yml:673` |
-| `vulnerator-web-data` | `docker-compose.yml:675` |
+| `coresec-web-data` | `docker-compose.yml:675` |
 
 ## 13. Annex C — Tests and verification
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Smoke test for the vulnerator-ai worktree (contracts, tools, map, imports and tests).
+"""Smoke test for the coresec-ai worktree (contracts, tools, map, imports and tests).
 
 It is a homegrown checker, not a product test: it validates that the declarative
 wiring (config.yaml + docker-compose.yml), the real tool surface (by AST, WITHOUT
@@ -14,7 +14,7 @@ Usage:
     python3 scripts/smoke.py --quick    # static + tests (fast gate)
 
 Discipline:
-  - NEVER imports docker/kali/kali_mcp_server.py or docker/mcp/vulnerator_mcp_server.py:
+  - NEVER imports docker/kali/kali_mcp_server.py or docker/mcp/coresec_mcp_server.py:
     the tools are read with `ast` (@mcp.tool decorators and *_TOOL_NAME constants).
   - NEVER uses --import-mode=importlib.
   - The test subprocesses run with `env -u PYTHONPATH` and cwd=root.
@@ -36,7 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / "agent-ooda" / "profile" / "config.yaml"
 COMPOSE = ROOT / "docker-compose.yml"
 KALI_SERVER = ROOT / "docker" / "kali" / "kali_mcp_server.py"
-VULN_SERVER = ROOT / "docker" / "mcp" / "vulnerator_mcp_server.py"
+VULN_SERVER = ROOT / "docker" / "mcp" / "coresec_mcp_server.py"
 MAP = ROOT / "ARCHITECTURE_MAP.md"
 RUN_TESTS = ROOT / "scripts" / "run_tests.sh"
 LABS_INDEX = ROOT / "labs" / "README.md"
@@ -86,8 +86,8 @@ EXPECTED_COMPOSE_SERVICES = [
     "kali",
     "ooda-agent",
     "playwright-mcp",
-    "vulnerator-mcp",
-    "vulnerator-web",
+    "coresec-mcp",
+    "coresec-web",
     "browser-view",
     "caido-director",
     "caido-init",
@@ -97,9 +97,9 @@ EXPECTED_VOLUMES = [
     "hermes-data",
     "kali-artifacts",
     "caido-data",
-    "vulnerator-web-data",
+    "coresec-web-data",
 ]
-EXPECTED_WEB_PROFILE = ["vulnerator-web", "browser-view", "caido-director"]
+EXPECTED_WEB_PROFILE = ["coresec-web", "browser-view", "caido-director"]
 
 
 class Report:
@@ -640,12 +640,12 @@ def check_tools(rep: Report) -> None:
         if len(vuln_tools) == 6:
             rep.ok(
                 section,
-                f"vulnerator_mcp_server.py: 6 @mcp.tool by AST ({[n for n, _ in vuln_tools]})",
+                f"coresec_mcp_server.py: 6 @mcp.tool by AST ({[n for n, _ in vuln_tools]})",
             )
         else:
             rep.bad(
                 section,
-                f"vulnerator_mcp_server.py: {len(vuln_tools)} @mcp.tool by AST (expected 6)",
+                f"coresec_mcp_server.py: {len(vuln_tools)} @mcp.tool by AST (expected 6)",
             )
         return
 
@@ -679,17 +679,17 @@ def check_tools(rep: Report) -> None:
     if len(vuln_tools) == 6:
         rep.ok(
             section,
-            f"vulnerator_mcp_server.py: 6 @mcp.tool by AST ({[n for n, _ in vuln_tools]})",
+            f"coresec_mcp_server.py: 6 @mcp.tool by AST ({[n for n, _ in vuln_tools]})",
         )
     else:
         rep.bad(
             section,
-            f"vulnerator_mcp_server.py: {len(vuln_tools)} @mcp.tool by AST (expected 6)",
+            f"coresec_mcp_server.py: {len(vuln_tools)} @mcp.tool by AST (expected 6)",
         )
 
     # Guarantee: the servers were NOT imported to read the tools.
     leaked = [
-        m for m in ("kali_mcp_server", "vulnerator_mcp_server") if m in sys.modules
+        m for m in ("kali_mcp_server", "coresec_mcp_server") if m in sys.modules
     ]
     if not leaked:
         rep.ok(
@@ -796,20 +796,20 @@ def check_map(rep: Report) -> None:
         rep.bad(section, f"Annex A kali: missing={missing} extra={extra}")
 
     if not vuln_ast:
-        rep.bad(section, "Annex A vulnerator-mcp: the server could not be parsed")
+        rep.bad(section, "Annex A coresec-mcp: the server could not be parsed")
     elif set(annex_vuln) == set(vuln_ast):
         bad_lines = [n for n, (p, l) in annex_vuln.items() if vuln_ast[n] != l]
         if not bad_lines:
             rep.ok(
                 section,
-                f"Annex A: {len(annex_vuln)} vulnerator-mcp tools match the AST (name+line)",
+                f"Annex A: {len(annex_vuln)} coresec-mcp tools match the AST (name+line)",
             )
         else:
             rep.bad(section, f"Annex A: wrong line in {bad_lines}")
     else:
         missing = sorted(set(vuln_ast) - set(annex_vuln))
         extra = sorted(set(annex_vuln) - set(vuln_ast))
-        rep.bad(section, f"Annex A vulnerator-mcp: missing={missing} extra={extra}")
+        rep.bad(section, f"Annex A coresec-mcp: missing={missing} extra={extra}")
 
     # Annex B: services and volumes against the real compose.
     compose = load_yaml_file(rep, section, COMPOSE)
@@ -965,7 +965,7 @@ def check_imports(rep: Report) -> None:
     if not offenders and not unreadable:
         rep.ok(
             section,
-            "only kali_mcp_server.py and vulnerator_mcp_server.py import the 'mcp' SDK",
+            "only kali_mcp_server.py and coresec_mcp_server.py import the 'mcp' SDK",
         )
     elif offenders:
         rep.bad(
@@ -1176,7 +1176,7 @@ def check_tests(rep: Report, strict_suites: bool = False) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(
-        description="Smoke test for the vulnerator-ai worktree"
+        description="Smoke test for the coresec-ai worktree"
     )
     group = parser.add_mutually_exclusive_group()
     group.add_argument(
@@ -1212,7 +1212,7 @@ def main() -> int:
     )
 
     rep = Report()
-    print(f"vulnerator-ai smoke — root: {ROOT}")
+    print(f"coresec-ai smoke — root: {ROOT}")
 
     if do_static:
         check_contracts(rep)

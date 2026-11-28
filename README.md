@@ -1,17 +1,17 @@
 <p align="center">
-  <img src="media/vulnerator-ai-wallpaper-desktop.jpeg" alt="VULNERATOR AI — cyberpunk key art: a hacker astronaut floating in orbit around a 'DATA HAVEN' station amid drifting servers and circuit boards, with the death-metal 'Vulnerator AI' logo and the taglines 'Unholy Pentest', 'offerings to the Kali' and 'summoned from the depths of the OODA abyss · mmxxvi'." width="880">
+  <img src="media/coresec-ai-wallpaper-desktop.jpeg" alt="CORESEC AI — cyberpunk key art: a hacker astronaut floating in orbit around a 'DATA HAVEN' station amid drifting servers and circuit boards, with the death-metal 'Coresec AI' logo and the taglines 'Unholy Pentest', 'offerings to the Kali' and 'summoned from the depths of the OODA abyss · mmxxvi'." width="880">
 </p>
 
 <p align="center">
-  <a href="https://github.com/irraz/vulnerator-ai/releases/latest">
-    <img src="https://img.shields.io/github/v/release/irraz/vulnerator-ai?style=for-the-badge&label=version&color=b03a3a&labelColor=0a0a0a" alt="Latest release">
+  <a href="https://github.com/irraz/coresec-ai/releases/latest">
+    <img src="https://img.shields.io/github/v/release/irraz/coresec-ai?style=for-the-badge&label=version&color=b03a3a&labelColor=0a0a0a" alt="Latest release">
   </a>
   &nbsp;
-  <a href="https://irraz.github.io/vulnerator-ai/">
-    <img src="https://img.shields.io/badge/website-irraz.github.io%2Fvulnerator--ai-b03a3a?style=for-the-badge&labelColor=0a0a0a" alt="Website">
+  <a href="https://irraz.github.io/coresec-ai/">
+    <img src="https://img.shields.io/badge/website-irraz.github.io%2Fcoresec--ai-b03a3a?style=for-the-badge&labelColor=0a0a0a" alt="Website">
   </a>
   &nbsp;
-  <a href="https://deepwiki.com/irraz/vulnerator-ai">
+  <a href="https://deepwiki.com/irraz/coresec-ai">
     <img src="https://deepwiki.com/badge.svg" alt="Ask DeepWiki">
   </a>
   &nbsp;
@@ -21,15 +21,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/irraz/vulnerator-ai/actions/workflows/security.yml">
-    <img src="https://github.com/irraz/vulnerator-ai/workflows/Security%20Pipeline/badge.svg" alt="Security Pipeline">
+  <a href="https://github.com/irraz/coresec-ai/actions/workflows/security.yml">
+    <img src="https://github.com/irraz/coresec-ai/workflows/Security%20Pipeline/badge.svg" alt="Security Pipeline">
   </a>
   &nbsp;
-  <a href="https://github.com/irraz/vulnerator-ai/actions/workflows/pr-checks.yml">
-    <img src="https://github.com/irraz/vulnerator-ai/workflows/PR%20Quality%20Checks/badge.svg" alt="PR Checks">
+  <a href="https://github.com/irraz/coresec-ai/actions/workflows/pr-checks.yml">
+    <img src="https://github.com/irraz/coresec-ai/workflows/PR%20Quality%20Checks/badge.svg" alt="PR Checks">
   </a>
   &nbsp;
-  <a href="https://github.com/irraz/vulnerator-ai/security/code-scanning">
+  <a href="https://github.com/irraz/coresec-ai/security/code-scanning">
     <img src="https://img.shields.io/badge/CodeQL-enabled-success?style=flat-square&logo=github" alt="CodeQL">
   </a>
   &nbsp;
@@ -69,7 +69,7 @@
 
 <p align="center">
   <a href="https://youtu.be/XpCRds5raVs">
-    <img src="https://img.youtube.com/vi/XpCRds5raVs/maxresdefault.jpg" alt="Vulnerator-AI Demo Video" width="720">
+    <img src="https://img.youtube.com/vi/XpCRds5raVs/maxresdefault.jpg" alt="Coresec-AI Demo Video" width="720">
   </a>
 </p>
 
@@ -83,7 +83,7 @@ OODA pentest driven by **Hermes** talking **directly** to a **Kali** container v
 
 ## What it is
 
-`vulnerator-ai` runs an OODA (Observe-Orient-Decide-Act) pentest loop where
+`coresec-ai` runs an OODA (Observe-Orient-Decide-Act) pentest loop where
 the driving brain is [Hermes](https://github.com/NousResearch/hermes) and the
 tools run on a Kali governed by an MCP server. Hermes decides what
 to run and launches it **directly** against the target through the Kali MCP.
@@ -95,7 +95,7 @@ to end. To bring everything up from scratch, follow **[`docs/RUNBOOK.md`](docs/R
 
 ## Architecture
 
-![Vulnerator AI system architecture: an MCP client (Claude Code / Kiro / BugTraceAI) drives a pentest THROUGH the vulnerator-mcp front door (MCP, :8700 internal), which forwards to Hermes' :8642 runs API over HTTP Bearer; an external assistant can still trigger/observe Hermes directly over :8642. Hermes is the OODA brain, reasoning with mistralai/mistral-large on OpenRouter and driving the kali-mcp (:8900) and playwright-mcp (:8931) servers over MCP; kali runs the pentest tools against the authorized target and also drives the Caido web-security toolkit (caido:8080, internal network only) for proxy, Replay, HTTPQL history, Automate fuzzing and interception. ATT&CK is the Orient language of the loop.](docs/architecture.svg)
+![Coresec AI system architecture: an MCP client (Claude Code / Kiro / BugTraceAI) drives a pentest THROUGH the coresec-mcp front door (MCP, :8700 internal), which forwards to Hermes' :8642 runs API over HTTP Bearer; an external assistant can still trigger/observe Hermes directly over :8642. Hermes is the OODA brain, reasoning with mistralai/mistral-large on OpenRouter and driving the kali-mcp (:8900) and playwright-mcp (:8931) servers over MCP; kali runs the pentest tools against the authorized target and also drives the Caido web-security toolkit (caido:8080, internal network only) for proxy, Replay, HTTPQL history, Automate fuzzing and interception. ATT&CK is the Orient language of the loop.](docs/architecture.svg)
 
 - **kali** — deterministic runtime for pentest and collection tools (nmap, whatweb, nuclei, ffuf,
   sqlmap, Prowler, ...) over a `kali-mcp` server (`:8900`).
@@ -108,14 +108,14 @@ to end. To bring everything up from scratch, follow **[`docs/RUNBOOK.md`](docs/R
   volume, pinned image). See **[`docs/caido.md`](docs/caido.md)**.
 - **ooda-agent** — Hermes (`nousresearch/hermes-agent`) as the OODA loop driver and client of both
   MCPs. Keeps its OpenAI-compatible API server alive on `:8642`.
-- **vulnerator-mcp** — thin MCP **front door** over Hermes' `:8642` runs API so MCP clients
+- **coresec-mcp** — thin MCP **front door** over Hermes' `:8642` runs API so MCP clients
   (Claude Code / Kiro, BugTraceAI, ...) can trigger/observe/steer/stop a run. **Up by default**;
   it exposes **only** the runs lifecycle, never raw `kali_run` or `/v1/chat/completions`.
-- **vulnerator-web** — Vulnerator's own **web GUI** at **http://localhost:9100**: live OODA
+- **coresec-web** — Coresec's own **web GUI** at **http://localhost:9100**: live OODA
   terminal, Copilot (running tools, browser actions, Caido traffic), Langfuse-style traces of every
   tool call, and PoCs with the OODA path that led to them and a recorded terminal replay
   (`.cast` / `.md`). Links to the Hermes Dashboard (`:9119`) and Webapp (`:9120`). Observer only.
-  Terminal client: `python3 docker/web/vulnerator_watch.py`. See **[`docs/web-gui.md`](docs/web-gui.md)**.
+  Terminal client: `python3 docker/web/coresec_watch.py`. See **[`docs/web-gui.md`](docs/web-gui.md)**.
 - **browser-view** — a *visible* Chromium (Xvfb + x11vnc + noVNC) that `playwright-mcp` drives over
   CDP, so the agent's browsing is shown live in the console's **Screens** tab (`:6080`).
 - **caido-director** — a visible Chromium on the pre-authenticated Caido UI, driven by a controller
@@ -165,13 +165,13 @@ Kiro, Cursor, …) that has shell access in this repo. It tells the assistant ev
 install the stack and wire up the MCP server — you provide only your OpenRouter key when asked.
 
 ```text
-You are setting up the "vulnerator-ai" repo for me. Do the following, in order:
+You are setting up the "coresec-ai" repo for me. Do the following, in order:
 
 1. From the repo root, run the installer:  ./install.sh
    It is interactive and will ask for ONE value, OPENROUTER_API_KEY — ask me for it
    and pass it through (or run it non-interactively as
    `OPENROUTER_API_KEY=<the key> ./install.sh`). The installer auto-generates the two
-   secret tokens (HERMES_API_SERVER_KEY, VULNERATOR_MCP_INBOUND_TOKEN), writes the .env,
+   secret tokens (HERMES_API_SERVER_KEY, CORESEC_MCP_INBOUND_TOKEN), writes the .env,
    and brings the default 4-container stack up (no Juice Shop lab). Do NOT invent or ask
    me for the two tokens — the installer makes them.
 
@@ -179,19 +179,19 @@ You are setting up the "vulnerator-ai" repo for me. Do the following, in order:
 
 3. Register the local MCP server (stdio mode — zero network surface, no inbound token).
    First build the image once:
-       docker build -f docker/mcp/Dockerfile -t vulnerator-ai-mcp:dev .
+       docker build -f docker/mcp/Dockerfile -t coresec-ai-mcp:dev .
    Then add this entry to my assistant's MCP config (mcpServers), filling HERMES_API_SERVER_KEY
    with the value the installer wrote into the repo's .env (read it from there, do not print it):
        {
          "mcpServers": {
-           "vulnerator-mcp": {
+           "coresec-mcp": {
              "command": "docker",
              "args": [
                "run", "-i", "--rm",
                "--add-host", "host.docker.internal:host-gateway",
                "-e", "HERMES_API_SERVER_KEY",
                "-e", "HERMES_API_BASE_URL=http://host.docker.internal:8642",
-               "vulnerator-ai-mcp:dev"
+               "coresec-ai-mcp:dev"
              ],
              "env": { "HERMES_API_SERVER_KEY": "<value from .env>" }
            }
@@ -209,7 +209,7 @@ You are setting up the "vulnerator-ai" repo for me. Do the following, in order:
 ```sh
 cp .env.example .env
 # edit .env: set OPENROUTER_API_KEY, and generate the two tokens with `openssl rand -hex 32`:
-#   HERMES_API_SERVER_KEY, VULNERATOR_MCP_INBOUND_TOKEN
+#   HERMES_API_SERVER_KEY, CORESEC_MCP_INBOUND_TOKEN
 docker compose up -d --build
 ```
 
@@ -222,7 +222,7 @@ The README is intentionally short. The detail lives under [`docs/`](docs/):
 
 | Topic | Doc |
 | --- | --- |
-| Project website | [irraz.github.io/vulnerator-ai](https://irraz.github.io/vulnerator-ai/) |
+| Project website | [irraz.github.io/coresec-ai](https://irraz.github.io/coresec-ai/) |
 | Every `.env` variable, AWS creds, local Ollama inference | [`docs/configuration.md`](docs/configuration.md) |
 | Driving a pentest (TUI, MCP client, raw HTTP), the Juice Shop lab, clean restarts | [`docs/usage.md`](docs/usage.md) |
 | The no-guardrails model, opt-in scope-guard, MCP inbound token | [`docs/security.md`](docs/security.md) |
@@ -262,20 +262,20 @@ what each does and does **not** cover.
 
 Official artwork lives in [`media/`](media/) (see [`media/README.md`](media/README.md) for the
 full catalog). Death-metal / cyberpunk identity — use it for wallpapers, stickers and shirts.
-There's also a theme song ([`media/vulnerator-ai-song.mp3`](media/vulnerator-ai-song.mp3), lyrics
+There's also a theme song ([`media/coresec-ai-song.mp3`](media/coresec-ai-song.mp3), lyrics
 in [`docs/lyrics.md`](docs/lyrics.md)) — a nod to the project's death-metal band aesthetic.
 
 <p align="center">
-  <a href="media/vulnerator-ai-logo-transparent.png">
-    <img src="media/vulnerator-ai-logo-transparent.png" alt="Transparent logo (stickers / shirts)" height="150">
+  <a href="media/coresec-ai-logo-transparent.png">
+    <img src="media/coresec-ai-logo-transparent.png" alt="Transparent logo (stickers / shirts)" height="150">
   </a>
   &nbsp;&nbsp;
-  <a href="media/vulnerator-ai-wallpaper-desktop.jpeg">
-    <img src="media/vulnerator-ai-wallpaper-desktop.jpeg" alt="Desktop wallpaper" height="150">
+  <a href="media/coresec-ai-wallpaper-desktop.jpeg">
+    <img src="media/coresec-ai-wallpaper-desktop.jpeg" alt="Desktop wallpaper" height="150">
   </a>
   &nbsp;&nbsp;
-  <a href="media/vulnerator-ai-wallpaper-mobile.jpeg">
-    <img src="media/vulnerator-ai-wallpaper-mobile.jpeg" alt="Smartphone wallpaper" height="150">
+  <a href="media/coresec-ai-wallpaper-mobile.jpeg">
+    <img src="media/coresec-ai-wallpaper-mobile.jpeg" alt="Smartphone wallpaper" height="150">
   </a>
 </p>
 
@@ -294,7 +294,7 @@ knowledge and making security insights accessible to the community.
   </a>
 </p>
 
-**Special thanks to [Aktios](https://aktios.com/):** `vulnerator-ai` was born inside the
+**Special thanks to [Aktios](https://aktios.com/):** `coresec-ai` was born inside the
 Aktios cybersecurity team, and we extend our sincere gratitude for their continued support.
 Their commitment to cybersecurity made this project possible.
 

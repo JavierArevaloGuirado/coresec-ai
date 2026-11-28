@@ -892,9 +892,9 @@ def record_finding(
             (2) ``{"artifact_ref": {"execution_id": str, "name": str}}`` — crudo staged en el
                 plano de datos (para salidas grandes).
         confidence: ``low`` | ``medium`` | ``high`` (etiqueta libre); opcional.
-        change: para cambios introducidos en la cuenta/target, el tag ``vulnerator-ai`` y
+        change: para cambios introducidos en la cuenta/target, el tag ``coresec-ai`` y
             the rollback command, e.g.
-            ``{"tag": "vulnerator-ai", "revert": "aws iam delete-user ..."}``; opcional.
+            ``{"tag": "coresec-ai", "revert": "aws iam delete-user ..."}``; opcional.
 
     Returns:
         ``{"status":"recorded","finding":{...}}`` con el registro persistido (incluye el

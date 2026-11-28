@@ -23,10 +23,10 @@ cp .env.example .env
 | --- | --- | --- |
 | `OPENROUTER_API_KEY` | **Yes** | Your OpenRouter API key (the provider of the LLM that reasons the OODA). Create it at <https://openrouter.ai/keys> and paste it into the `.env`. Not required in Ollama mode (see below). |
 | `HERMES_API_SERVER_KEY` | **Yes** | Key for Hermes' API server (min. 8 chars). Generate one with `openssl rand -hex 32` and paste it into the `.env`. It is also the Bearer to pilot Hermes over HTTP. |
-| `VULNERATOR_MCP_INBOUND_TOKEN` | **Yes** | Inbound Bearer for the `vulnerator-mcp` front door, which is **up by default** in streamable-HTTP mode. Generate one with `openssl rand -hex 32` and paste it into the `.env`. The default stack is **fail-closed** on this: `docker compose up` aborts without it. It is a **separate** secret from `HERMES_API_SERVER_KEY` and gates a different edge. (The local **stdio** mode for Claude Code / Kiro does not need it.) |
+| `CORESEC_MCP_INBOUND_TOKEN` | **Yes** | Inbound Bearer for the `coresec-mcp` front door, which is **up by default** in streamable-HTTP mode. Generate one with `openssl rand -hex 32` and paste it into the `.env`. The default stack is **fail-closed** on this: `docker compose up` aborts without it. It is a **separate** secret from `HERMES_API_SERVER_KEY` and gates a different edge. (The local **stdio** mode for Claude Code / Kiro does not need it.) |
 
 > The installer (`./install.sh`) fills `OPENROUTER_API_KEY` from your input and auto-generates both
-> `HERMES_API_SERVER_KEY` and `VULNERATOR_MCP_INBOUND_TOKEN` as separate 32-byte hex secrets.
+> `HERMES_API_SERVER_KEY` and `CORESEC_MCP_INBOUND_TOKEN` as separate 32-byte hex secrets.
 
 ## Optional — AWS (cloud collection)
 
@@ -46,7 +46,7 @@ the account you are AUTHORIZED to audit.
 | Variable | Required | Where to put it / how to get it |
 | --- | --- | --- |
 | `OPENROUTER_MODEL` | No | Overrides the OpenRouter model Hermes reasons with. Empty = the profile default (`mistralai/mistral-large-4-0`). **Caveat:** the project uses Mistral Large on purpose because models like Claude (`anthropic/*`) refuse the authorized-offensive pentest framing (OpenRouter/Anthropic returns "violative cyber content"); overriding with such a model may make the agent refuse to work. |
-| `VULNERATOR_MCP_HOST_PORT` | No | HOST port to publish the `vulnerator-mcp` streamable-HTTP server. By default it publishes **no** host port (internal docker network only). Set this **and** uncomment the service's `ports:` block in `docker-compose.yml` to publish on a controlled machine. |
+| `CORESEC_MCP_HOST_PORT` | No | HOST port to publish the `coresec-mcp` streamable-HTTP server. By default it publishes **no** host port (internal docker network only). Set this **and** uncomment the service's `ports:` block in `docker-compose.yml` to publish on a controlled machine. |
 | `HERMES_API_HOST_PORT` | No | HOST port where Hermes' `:8642` API server is published. Empty = `8642`. |
 | `KALI_MCP_HOST_PORT` | No | HOST port where `kali-mcp` is published for host-side inspection. Empty = `8900`. |
 | `KALI_ARTIFACTS_TOKEN` | No | Shared token for the Kali artifacts data channel. |

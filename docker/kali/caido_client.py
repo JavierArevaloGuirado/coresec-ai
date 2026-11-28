@@ -92,7 +92,7 @@ ALLOW_GUEST = os.environ.get("CAIDO_ALLOW_GUEST", "1").strip().lower() in (
 
 # Nombre del proyecto que el cliente crea si la instancia no tiene ninguno (idempotente:
 # si ya hay proyectos, selecciona el primero READY en vez de crear).
-PROJECT_NAME = (os.environ.get("CAIDO_PROJECT") or "").strip() or "vulnerator"
+PROJECT_NAME = (os.environ.get("CAIDO_PROJECT") or "").strip() or "coresec"
 
 # Polling of the Replay response (it is async: startReplayTask launches and the response
 # aparece en el historial). Tope y cadencia del polling.

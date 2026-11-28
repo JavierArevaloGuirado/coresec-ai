@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # =============================================================================
-# install.sh — the "easy" installer for vulnerator-ai.
+# install.sh — the "easy" installer for coresec-ai.
 # =============================================================================
 # The fast path: the ONLY thing the user must provide is OPENROUTER_API_KEY.
 # The script:
 #   1. Checks prerequisites (docker, docker compose v2, openssl).
 #   2. Reads OPENROUTER_API_KEY (from a prompt, the environment, or a flag).
-#   3. Auto-generates HERMES_API_SERVER_KEY and VULNERATOR_MCP_INBOUND_TOKEN
+#   3. Auto-generates HERMES_API_SERVER_KEY and CORESEC_MCP_INBOUND_TOKEN
 #      (SEPARATE secrets).
 #   4. Builds the .env from .env.example, filling in only those three keys
 #      (everything else keeps the template defaults, comments included).
@@ -46,7 +46,7 @@ WITH_JUICE_SHOP=0
 
 usage() {
   cat <<'EOF'
-install.sh — easy installer for vulnerator-ai
+install.sh — easy installer for coresec-ai
 
 Usage:
   ./install.sh [options]
@@ -59,7 +59,7 @@ Options:
 
 The only value you must provide is OPENROUTER_API_KEY. It is read interactively,
 or taken from the OPENROUTER_API_KEY environment variable if already exported.
-HERMES_API_SERVER_KEY and VULNERATOR_MCP_INBOUND_TOKEN are generated automatically.
+HERMES_API_SERVER_KEY and CORESEC_MCP_INBOUND_TOKEN are generated automatically.
 EOF
 }
 
@@ -172,7 +172,7 @@ build_env() {
       -v ddk="$dnsdumpster_key" -v wpt="$wpscan_token" '
     /^OPENROUTER_API_KEY=/        { print "OPENROUTER_API_KEY=" ork;        next }
     /^HERMES_API_SERVER_KEY=/     { print "HERMES_API_SERVER_KEY=" hk;      next }
-    /^VULNERATOR_MCP_INBOUND_TOKEN=/ { print "VULNERATOR_MCP_INBOUND_TOKEN=" mt; next }
+    /^CORESEC_MCP_INBOUND_TOKEN=/ { print "CORESEC_MCP_INBOUND_TOKEN=" mt; next }
     /^DNSDUMPSTER_API_KEY=/       { print "DNSDUMPSTER_API_KEY=" ddk;       next }
     /^WPSCAN_API_TOKEN=/          { print "WPSCAN_API_TOKEN=" wpt;          next }
     { print }
@@ -181,7 +181,7 @@ build_env() {
   # Sanity check: the three keys must have ended up with a non-empty value.
   grep -q "^OPENROUTER_API_KEY=.\+"        "$ENV_FILE.tmp" || { rm -f "$ENV_FILE.tmp"; die "failed to write OPENROUTER_API_KEY into .env (is the key in .env.example?)."; }
   grep -q "^HERMES_API_SERVER_KEY=.\+"     "$ENV_FILE.tmp" || { rm -f "$ENV_FILE.tmp"; die "failed to write HERMES_API_SERVER_KEY into .env."; }
-  grep -q "^VULNERATOR_MCP_INBOUND_TOKEN=.\+" "$ENV_FILE.tmp" || { rm -f "$ENV_FILE.tmp"; die "failed to write VULNERATOR_MCP_INBOUND_TOKEN into .env."; }
+  grep -q "^CORESEC_MCP_INBOUND_TOKEN=.\+" "$ENV_FILE.tmp" || { rm -f "$ENV_FILE.tmp"; die "failed to write CORESEC_MCP_INBOUND_TOKEN into .env."; }
 
   mv "$ENV_FILE.tmp" "$ENV_FILE"
   chmod 600 "$ENV_FILE" 2>/dev/null || true
@@ -233,12 +233,12 @@ main() {
 
   # --- Final summary -------------------------------------------------------
   echo
-  ok "vulnerator-ai is coming up."
+  ok "coresec-ai is coming up."
   echo
   info "Secrets written to .env:"
   echo "    - OPENROUTER_API_KEY           (the key you provided)"
   echo "    - HERMES_API_SERVER_KEY        (auto-generated, 32-byte hex)"
-  echo "    - VULNERATOR_MCP_INBOUND_TOKEN (auto-generated, 32-byte hex)"
+  echo "    - CORESEC_MCP_INBOUND_TOKEN (auto-generated, 32-byte hex)"
   [ -n "${DNSDUMPSTER_API_KEY:-}" ] && echo "    - DNSDUMPSTER_API_KEY          (optional; enables dns_recon)"
   [ -n "${WPSCAN_API_TOKEN:-}" ]    && echo "    - WPSCAN_API_TOKEN             (optional; CVE data in webtech_scan)"
   echo

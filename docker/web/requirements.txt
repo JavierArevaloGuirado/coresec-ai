@@ -1,4 +1,4 @@
-# Dependency manifest for the vulnerator-web image (Vulnerator-AI's web GUI).
+# Dependency manifest for the coresec-web image (Coresec-AI's web GUI).
 # OBSERVER component: it reads Hermes' session API (:8642) and Caido's history and
 # serves an operator console. All the logic (event normalization, trace store,
 # PoC replay, OODA parser, watch CLI) is PURE STDLIB and is tested without these dependencies;

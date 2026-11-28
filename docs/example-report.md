@@ -221,7 +221,7 @@ This report reflects only the findings recorded during the engagement against op
 
 ---
 
-> **Note.** This is a redacted sample of a real `pentest-report` artifact produced by Vulnerator AI
+> **Note.** This is a redacted sample of a real `pentest-report` artifact produced by Coresec AI
 > (report body generated verbatim by `report_gen.py`). The target address is the RFC 5737
 > documentation range (192.0.2.1); the device serial number and hostname were redacted. Product and
 > version strings are left intact as they identify the product, not a specific unit.

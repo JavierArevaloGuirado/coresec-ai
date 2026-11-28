@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to Vulnerator AI are documented here.
+All notable changes to Coresec AI are documented here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
@@ -9,24 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.0.0] - 2026-11-11 — "fucking UI"
 
-The operator console release. Vulnerator-AI gains a live web GUI for the OODA loop
-(`vulnerator-web`), two live-screen containers (`browser-view`, `caido-director`), an
+The operator console release. Coresec-AI gains a live web GUI for the OODA loop
+(`coresec-web`), two live-screen containers (`browser-view`, `caido-director`), an
 engagement reporting layer with AI-rated severity, and a Caido execution surface in the
 `web-pentest` skill. The entire web stack and its docs are English-only.
 
 ### Added
 
-- **Opt-in operator console and live screens (`web` profile)** — the web GUI (`vulnerator-web`, `:9100`) and the two live-screen containers (`browser-view`, `caido-director`) run **only** under the `web` profile (`docker compose --profile web up`). The default stack stays the minimal agent/API path, and `playwright-mcp` stays a self-contained **headless** browser unless the `docker-compose.web.yml` overlay is used, which points it at the visible `browser-view` over CDP so the agent's browsing can be watched live.
+- **Opt-in operator console and live screens (`web` profile)** — the web GUI (`coresec-web`, `:9100`) and the two live-screen containers (`browser-view`, `caido-director`) run **only** under the `web` profile (`docker compose --profile web up`). The default stack stays the minimal agent/API path, and `playwright-mcp` stays a self-contained **headless** browser unless the `docker-compose.web.yml` overlay is used, which points it at the visible `browser-view` over CDP so the agent's browsing can be watched live.
 - **PoC severity filter and badges in the operator console** — the PoC view (`#pocs`) gains a severity filter bar (All / Critical / High / Medium / Low / Info) with live per-level counts, a per-finding severity badge, and worst-first ordering, so findings can be triaged at a glance. `docker/web/static/{app.js,index.html,style.css}`.
 - **AI-assigned finding severity (single source of truth)** — severity is resolved **once in the backend** (`report.severity_for`): a title keyword/CVSS regex by default, overridden by the agent's own rating when present (persisted to `/artifacts/<engagement>/severities.json`), which now **also carries its own CVSS score**. The same resolved verdict drives the report, the badges, the counts and the filter (AI-rated badges show a `·AI` marker and the rationale in their tooltip); the console only paints it, with no client-side recomputation. New `GET /api/severities`.
 - **Engagement report in MD / TXT / HTML with full verbatim** — new `docker/web/report.py` builds the formal report from the recorded PoCs: executive summary + severity table + per-finding detail with the **exact command, the evidence output and the raw verbatim tool output** (everything needed to reproduce each PoC), plus the agent's narrative when present. Served by `GET /api/report.{md,txt,html}` (`?dl=1` forces download); the console adds a "Report" bar — **View** embeds the HTML report inside the PoC detail pane, **MD/TXT** download — and a **Generate report** button (see below). Print to PDF from the HTML view if a PDF is needed.
-- **Report trigger from the console (opt-out)** — `POST /api/report` instructs Hermes to assign severities and write the report **from the already-recorded findings only** (no new scanning/enumeration), continuing the session for context and `chmod 644`-ing the artifacts so the GUI process can serve them. On by default; `VULNERATOR_WEB_ALLOW_TRIGGER=0` hides the button and makes the route answer `403`, leaving the console in strict observer mode.
-- **Credential-free console mode** — `VULNERATOR_WEB_AUTH=0` disables the GUI Basic auth explicitly (the default stays on and fail-closed). Intended for a controlled single-user machine.
+- **Report trigger from the console (opt-out)** — `POST /api/report` instructs Hermes to assign severities and write the report **from the already-recorded findings only** (no new scanning/enumeration), continuing the session for context and `chmod 644`-ing the artifacts so the GUI process can serve them. On by default; `CORESEC_WEB_ALLOW_TRIGGER=0` hides the button and makes the route answer `403`, leaving the console in strict observer mode.
+- **Credential-free console mode** — `CORESEC_WEB_AUTH=0` disables the GUI Basic auth explicitly (the default stays on and fail-closed). Intended for a controlled single-user machine.
 
 ### Changed
 
-- **`vulnerator-web` is observer-by-default with a single opt-out action** — its only action over Hermes is the report trigger (`POST /api/report`, gated by `VULNERATOR_WEB_ALLOW_TRIGGER`); otherwise it only reads Hermes' session API and Caido's history. It mounts the shared `kali-artifacts` volume **read-only** (`/artifacts`) to serve the report artifacts (`severities.json`, `pentest-report.md/.html`). New env: `VULNERATOR_WEB_AUTH`, `VULNERATOR_WEB_ALLOW_TRIGGER`, `VULNERATOR_WEB_ENGAGEMENT`.
-- **`VULNERATOR_WEB_CAIDO_FEED` is the master switch for Caido** — one flag governs both the live history feed (Copilot) and the pre-authenticated Caido UI proxy (Screens); `=0` disables all of it.
+- **`coresec-web` is observer-by-default with a single opt-out action** — its only action over Hermes is the report trigger (`POST /api/report`, gated by `CORESEC_WEB_ALLOW_TRIGGER`); otherwise it only reads Hermes' session API and Caido's history. It mounts the shared `kali-artifacts` volume **read-only** (`/artifacts`) to serve the report artifacts (`severities.json`, `pentest-report.md/.html`). New env: `CORESEC_WEB_AUTH`, `CORESEC_WEB_ALLOW_TRIGGER`, `CORESEC_WEB_ENGAGEMENT`.
+- **`CORESEC_WEB_CAIDO_FEED` is the master switch for Caido** — one flag governs both the live history feed (Copilot) and the pre-authenticated Caido UI proxy (Screens); `=0` disables all of it.
 - **`web-pentest` skill** — Caido (`caido_*`) is documented as one execution surface alongside `kali_run` and the browser, **not** a forced default over `curl`/`ffuf`.
 
 ## [1.8.0] - 2026-11-05
@@ -34,7 +34,7 @@ engagement reporting layer with AI-rated severity, and a Caido execution surface
 ### Added
 
 - **Caido Automate, Intercept and proxy capture (`caido_automate`, `caido_intercept`, `caido_proxy`)** — three more Caido subsystems as first-class kali-mcp tools, each verified end-to-end against Caido 0.59.0 + OWASP Juice Shop/DVWA. `caido_automate`: Intruder/ffuf-style fuzzing (mark an injection point with `§`, give a payload list, get per-payload status/length/timing), behind the same scope-guard as `caido_request`. `caido_intercept`: a single `action`-dispatched tool to hold/list/read/edit-forward/drop traffic on Caido's proxy. `caido_proxy` + `CAIDO_PROXY_CAPTURE=1`: route `kali_run`'s HTTP-tool traffic (curl/nuclei/ffuf/sqlmap/wget) through Caido so it is captured in the history and interceptable — CA fetched at startup with background retry until Caido is reachable, proxy env injected into subprocesses only (never the kali-mcp process), `NO_PROXY` excludes Caido to avoid a loop. Stdlib-pure `caido_automate.py`/`caido_intercept.py`/`caido_proxy.py` (no new deps). See `docs/caido.md`.
-- **Caido integration (`caido_graphql`, `caido_request`, `caido_history`)** — kali-mcp can now drive [Caido](https://caido.io) (proxy + Replay + HTTPQL + scope + workflows), so "anything Caido can do, Vulnerator can do". `caido_graphql` is a version-agnostic passthrough to Caido's whole public GraphQL API; `caido_request` sends a request through Caido's Replay (logged and searchable) **behind the same scope-guard as `kali_run`** (full `scheme://host:port` is validated, so `ports` in `scope.json` is honored); `caido_history` searches captured traffic by HTTPQL. New `caido` service in `docker-compose.yml` (internal network only, persistent volume, `--allow-guests`): fully zero-touch — kali-mcp logs in as guest and selects a project on its own. Stdlib-pure `docker/kali/caido_client.py` (no new dependencies), auto-renews a stale session if Caido is recreated, and reports `unauthenticated`/`unreachable` instead of faking success. See `docs/caido.md`.
+- **Caido integration (`caido_graphql`, `caido_request`, `caido_history`)** — kali-mcp can now drive [Caido](https://caido.io) (proxy + Replay + HTTPQL + scope + workflows), so "anything Caido can do, Coresec can do". `caido_graphql` is a version-agnostic passthrough to Caido's whole public GraphQL API; `caido_request` sends a request through Caido's Replay (logged and searchable) **behind the same scope-guard as `kali_run`** (full `scheme://host:port` is validated, so `ports` in `scope.json` is honored); `caido_history` searches captured traffic by HTTPQL. New `caido` service in `docker-compose.yml` (internal network only, persistent volume, `--allow-guests`): fully zero-touch — kali-mcp logs in as guest and selects a project on its own. Stdlib-pure `docker/kali/caido_client.py` (no new dependencies), auto-renews a stale session if Caido is recreated, and reports `unauthenticated`/`unreachable` instead of faking success. See `docs/caido.md`.
 
 ## [1.7.0] - 2026-10-28
 
@@ -64,18 +64,18 @@ engagement reporting layer with AI-rated severity, and a Caido execution surface
 ### Added
 
 - **Hermes web dashboard** on `:9119` — built-in browser UI activated via `HERMES_DASHBOARD=1`
-  with basic-auth and the Vulnerator-AI custom skin (dark red/green cyber theme, block ASCII
+  with basic-auth and the Coresec-AI custom skin (dark red/green cyber theme, block ASCII
   banner, `⚡` prompt symbol, OODA spinner verbs).
 - **`labs/looney-tunables-ctf`** — isolated CVE-2023-4911 (glibc 2.37 LPE) lab. Includes uname
   wrapper to mask linuxkit kernel false positives, tini as PID 1, and documented engagement
   prompts for both `mode: pentest` and `mode: ctf`.
 - **`labs/pinguinazo-ssti`** — Flask/Jinja2 SSTI reverse-shell lab. Attack path: SSTI → RCE →
-  reverse shell to kali → sudo java → root. Integrates with `vulnerator-ai_default` network for
+  reverse shell to kali → sudo java → root. Integrates with `coresec-ai_default` network for
   reverse shell routing. Inspired by dockerlabs.es "Pinguinazo".
 - **`pentest-report` skill v0.3** — two-layer report: `report_gen.py` structured base + LLM
-  narrative enrichment + standalone HTML with Vulnerator-AI visual theme.
+  narrative enrichment + standalone HTML with Coresec-AI visual theme.
 - **Landing web** (`docs/`): CRT boot screen with lens/barrel effect, Whisper-synced karaoke
-  lyrics, audio controls bar, VULNERATOR! page inversion flash, scroll reveal animations,
+  lyrics, audio controls bar, CORESEC! page inversion flash, scroll reveal animations,
   content drawer, screenshot lightbox, CTF and pentest sample reports.
 - **`todo` toolset** enabled so the agent uses `todo_list` for structured OODA state tracking
   across context compression and session restarts.
@@ -92,7 +92,7 @@ engagement reporting layer with AI-rated severity, and a Caido execution surface
   - Container environment awareness: userspace vulns work in containers.
   - OODA format label `OODA — <FASE> (paso <N>)` enforced as mandatory.
   - Ephemeral system prompt reinforces format on every turn.
-- **`config.yaml`** — `todo` added to toolsets; `display.skin: vulnerator` activates custom skin.
+- **`config.yaml`** — `todo` added to toolsets; `display.skin: coresec` activates custom skin.
 - **`docker-compose.yml`** — `HERMES_DASHBOARD=1` + basic-auth env vars; port 9119 published.
 
 ## [1.4.0] - 2026-10-16
@@ -101,7 +101,7 @@ engagement reporting layer with AI-rated severity, and a Caido execution surface
 - **`install.sh` easy installer.** An interactive installer that reduces first-run setup to a single
   input: the `OPENROUTER_API_KEY`. It checks prerequisites (`docker`, `docker compose` v2,
   `openssl`), auto-generates the two secret tokens `HERMES_API_SERVER_KEY` and
-  `VULNERATOR_MCP_INBOUND_TOKEN` as **separate** 32-byte hex values (`openssl rand -hex 32`), builds
+  `CORESEC_MCP_INBOUND_TOKEN` as **separate** 32-byte hex values (`openssl rand -hex 32`), builds
   the `.env` from `.env.example` (filling in only those three keys and preserving every other default
   and the template comments), and brings the **default** stack up with `docker compose up -d --build`
   — **without** the Juice Shop lab. The OpenRouter key is read with no terminal echo, or taken from an
@@ -110,7 +110,7 @@ engagement reporting layer with AI-rated severity, and a Caido execution surface
   `.env`; otherwise it refuses to clobber one). The manual `cp .env.example .env` path still works.
 - **README "Let an AI assistant set it up for you" block.** A copy-paste prompt the user hands to an
   LLM coding assistant (Claude Code / Kiro / Cursor) with shell access, so the assistant runs
-  `install.sh` and wires up the `vulnerator-mcp` stdio server end to end — the user only supplies the
+  `install.sh` and wires up the `coresec-mcp` stdio server end to end — the user only supplies the
   OpenRouter key when asked.
 
 ### Changed
@@ -135,7 +135,7 @@ engagement reporting layer with AI-rated severity, and a Caido execution surface
   device serial and hostname are redacted.
 
 ### Added
-- **`vulnerator-mcp` MCP front door over the Hermes `:8642` runs API (up by default).** A thin
+- **`coresec-mcp` MCP front door over the Hermes `:8642` runs API (up by default).** A thin
   FastMCP wrapper (`docker/mcp/`) that lets external MCP clients (Claude Code / Kiro locally
   over stdio; remote/containerized consumers like BugTraceAI over streamable-HTTP) trigger,
   observe, steer and stop a Hermes OODA pentest as MCP tools. It WRAPS, does not replace, the
@@ -149,13 +149,13 @@ engagement reporting layer with AI-rated severity, and a Caido execution surface
   event `seq` as a portable cursor (batched pages with `next_cursor`/`done`) and additionally
   emits MCP progress notifications over streamable-HTTP, degrading to pure batching on stdio.
   Shipped as a **4th service in the default `docker-compose.yml`** — the default stack is now
-  4 containers (`kali`, `ooda-agent`, `playwright-mcp`, `vulnerator-mcp`), brought up with a
+  4 containers (`kali`, `ooda-agent`, `playwright-mcp`, `coresec-mcp`), brought up with a
   plain `docker compose up -d --build` — because the product's intended UX is driving the
   engine from an MCP client. The streamable-HTTP service binds the internal docker network with
   host publication OFF by default (no `ports:` block; opt-in by setting
-  `VULNERATOR_MCP_HOST_PORT` and uncommenting the service's `ports:` block) and is **fail-closed
+  `CORESEC_MCP_HOST_PORT` and uncommenting the service's `ports:` block) and is **fail-closed
   on a mandatory inbound token**
-  (`VULNERATOR_MCP_INBOUND_TOKEN`): it refuses to start without one and rejects any request
+  (`CORESEC_MCP_INBOUND_TOKEN`): it refuses to start without one and rejects any request
   without the matching `Authorization: Bearer` (constant-time compare), with an exact-match
   carve-out for a dedicated `/healthz` route only. The same image also runs stdio for local
   Claude Code / Kiro with no token and no port (zero network surface). Upstream auth is a
@@ -163,7 +163,7 @@ engagement reporting layer with AI-rated severity, and a Caido execution surface
   required `scope` argument is **advisory**, folded into the prompt for operator clarity — the
   MCP layer enforces NO scope and adds NO safety (the optional Kali-layer scope-guard from
   v1.3.0 is a separate, opt-in defense-in-depth layer). New `.env.example` entries
-  (`VULNERATOR_MCP_INBOUND_TOKEN`, `VULNERATOR_MCP_HOST_PORT`), a README section with a
+  (`CORESEC_MCP_INBOUND_TOKEN`, `CORESEC_MCP_HOST_PORT`), a README section with a
   copy-paste Claude Code / Kiro stdio `mcpServers` snippet and a loud no-guardrails warning,
   and unit tests for the SSE cursor parser and scope-folding/validation logic.
   `stream_run_events` paging is hardened: a batch cut short by any cap (`max_events`, the
@@ -268,9 +268,9 @@ engagement reporting layer with AI-rated severity, and a Caido execution surface
   the authorized-offensive pentest framing; overriding with such a model may make the agent
   refuse to work.
 
-[1.5.0]: https://github.com/irraz/vulnerator-ai/releases/tag/v1.5.0
-[1.4.0]: https://github.com/irraz/vulnerator-ai/releases/tag/v1.4.0
-[1.3.0]: https://github.com/irraz/vulnerator-ai/releases/tag/v1.3.0
-[1.2.0]: https://github.com/irraz/vulnerator-ai/releases/tag/v1.2.0
-[1.1.0]: https://github.com/irraz/vulnerator-ai/releases/tag/v1.1.0
-[1.0.1]: https://github.com/irraz/vulnerator-ai/releases/tag/v1.0.1
+[1.5.0]: https://github.com/irraz/coresec-ai/releases/tag/v1.5.0
+[1.4.0]: https://github.com/irraz/coresec-ai/releases/tag/v1.4.0
+[1.3.0]: https://github.com/irraz/coresec-ai/releases/tag/v1.3.0
+[1.2.0]: https://github.com/irraz/coresec-ai/releases/tag/v1.2.0
+[1.1.0]: https://github.com/irraz/coresec-ai/releases/tag/v1.1.0
+[1.0.1]: https://github.com/irraz/coresec-ai/releases/tag/v1.0.1

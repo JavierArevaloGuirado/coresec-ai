@@ -2,7 +2,7 @@
 name: aws-pacu-privesc
 description: Offensive AWS pentest with Pacu — IAM enumeration, detection and exploitation of privesc paths, lateral movement and persistence, on a Kali with access to AWS credentials.
 version: 0.1.0
-author: vulnerator-ai
+author: coresec-ai
 license: MIT
 metadata:
   hermes:
@@ -38,10 +38,10 @@ You have ALL of Pacu's capabilities available, including exploitation and persis
 non-negotiable rule is that **every change you introduce into the account must be traceable and reversible**. It does
 not reduce what you can do; it guarantees that you can undo it and that the operator can identify it:
 
-- **Tag every artifact you create** with an identifiable tag. Use `vulnerator-ai` as the mark:
-  `--tags Key=vulnerator-ai,Value=<engagement-id-or-date>` on resources that support tags
+- **Tag every artifact you create** with an identifiable tag. Use `coresec-ai` as the mark:
+  `--tags Key=coresec-ai,Value=<engagement-id-or-date>` on resources that support tags
   (IAM users/roles, EC2, Lambda, snapshots, EventBridge rules, etc.). On resource names that
-  do not admit tags, use the prefix `vulnerator-ai-` in the name.
+  do not admit tags, use the prefix `coresec-ai-` in the name.
 - **Record every mutating action** in a cleanup list: what you created/modified, its identifier
   (ARN, key-id, name), the command that did it and how to revert it (the inverse command). Pacu already
   logs the session; additionally keep YOUR own explicit record for the handoff.
@@ -59,7 +59,7 @@ Pacu comes baked into the Kali image (pipx). Start a session and import the cred
 
 ```sh
 # non-interactive session via kali_run: use --exec / --module or a heredoc of Pacu commands
-pacu --new-session vulnerator-ai-<date>
+pacu --new-session coresec-ai-<date>
 # import the credentials from the Kali's environment (AWS_ACCESS_KEY_ID / SECRET / SESSION_TOKEN)
 #   inside Pacu:  import_keys --env    (or set_keys manually)
 ```
@@ -131,7 +131,7 @@ going to exploit, decide now how you will tag it and how it is reverted.
 ### 4. Act — exploitation (serialized, traced)
 
 Execute the path with the corresponding Pacu module or with the `aws` CLI via `kali_run`. Before each
-mutating action, apply the traceability guideline: tag `vulnerator-ai`, record the action and
+mutating action, apply the traceability guideline: tag `coresec-ai`, record the action and
 its reverse. Wait for and read the real result before the next step; do not overlap executions.
 
 Useful Pacu modules by phase (non-exhaustive list — you have the whole arsenal):
@@ -160,7 +160,7 @@ persistence you left, and the **complete cleanup list** to revert. Shape the sum
 
 - **Do not claim privesc/compromise without real evidence.** A path from `iam__privesc_scan` is a hypothesis
   until `iam_simulate` or the execution confirms it. Distinguish hypothesis from finding.
-- **Do not leave changes untagged or unrecorded.** A resource created without a `vulnerator-ai` tag or an
+- **Do not leave changes untagged or unrecorded.** A resource created without a `coresec-ai` tag or an
   entry in the cleanup list is a loose end the operator cannot revert: it violates the only
   non-negotiable guideline.
 - **Do not leave security controls broken** at close. Every evasion must be reversible and restored.
@@ -172,6 +172,6 @@ persistence you left, and the **complete cleanup list** to revert. Shape the sum
 
 Before considering the AWS phase done, confirm: (a) you identified the principal and the account before
 acting; (b) each exploited privesc path was confirmed (simulate or execution), not just listed
-by Pacu; (c) EVERY artifact created carries the `vulnerator-ai` tag/prefix and is in the cleanup list
+by Pacu; (c) EVERY artifact created carries the `coresec-ai` tag/prefix and is in the cleanup list
 with its reversion command; (d) no security control was left broken; (e) the handoff includes the
 complete cleanup list.

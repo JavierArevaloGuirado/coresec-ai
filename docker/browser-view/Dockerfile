@@ -1,4 +1,4 @@
-# browser-view — VISIBLE browser (Chromium) for the vulnerator-web demos.
+# browser-view — VISIBLE browser (Chromium) for the coresec-web demos.
 #
 # Xvfb (virtual display) + headed Chromium + x11vnc + noVNC. playwright-mcp drives it over CDP
 # (via cdp_proxy.py, which fixes Chrome's anti-rebinding protection) and the operator sees it
@@ -6,7 +6,7 @@
 # to the host (done by docker-compose.yml).
 #
 # Build (from the repo root):
-#   docker build -f docker/browser-view/Dockerfile -t vulnerator-ai-browser-view:dev docker/browser-view
+#   docker build -f docker/browser-view/Dockerfile -t coresec-ai-browser-view:dev docker/browser-view
 
 # syntax=docker/dockerfile:1
 

@@ -1,6 +1,6 @@
 """PURE logic of the MCP wrapper (no `mcp`/`httpx`): scope-folding, validation and `done`.
 
-It deliberately lives apart from ``vulnerator_mcp_server.py`` (like ``scope_guard``/
+It deliberately lives apart from ``coresec_mcp_server.py`` (like ``scope_guard``/
 ``tool_streaming`` live apart from ``kali_mcp_server``): that module imports `mcp` (FastMCP),
 which is not in the dev venv. These functions are string composition and shape
 validation, so they are covered by unit tests WITHOUT the SDK.

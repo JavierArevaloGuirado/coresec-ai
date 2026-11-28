@@ -1,7 +1,7 @@
 #!/bin/sh
 # browser-view — VISIBLE browser for the demo: Xvfb + Chromium with remote debugging +
 # x11vnc + noVNC. playwright-mcp drives it over CDP (through cdp_proxy.py, which fixes the
-# Host) and the operator sees it through noVNC embedded in vulnerator-web.
+# Host) and the operator sees it through noVNC embedded in coresec-web.
 #
 # Security: Chrome listens on its debugging port ONLY on loopback; only the proxy (:9222) is
 # exposed to the docker network and nobody else. Only noVNC (:6080) goes to the host, published by compose.
@@ -63,7 +63,7 @@ x11vnc -display :99 -forever -shared -rfbport 5900 -nopw -quiet $VIEWONLY >/tmp/
 # 5) noVNC (web) over websockify -> 6080. Auto-connects and scales.
 websockify --web /usr/share/novnc 6080 localhost:5900 >/tmp/websockify.log 2>&1 &
 
-# 6) Target watcher: if vulnerator-web reports a NEW engagement (another root session), it returns
+# 6) Target watcher: if coresec-web reports a NEW engagement (another root session), it returns
 # the browser to the welcome page. Without this it keeps showing the previous engagement's site
 # until the new one calls a browser tool. Best-effort: its failure does not affect the rest
 # (neither GUI_BASE nor the credentials are mandatory for the browser to work).

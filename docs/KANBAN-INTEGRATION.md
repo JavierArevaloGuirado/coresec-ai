@@ -1,4 +1,4 @@
-# Kanban Integration in Vulnerator-AI
+# Kanban Integration in Coresec-AI
 
 **Branch:** `feature/kanban-integration`  
 **Date:** 2026-10-22  
@@ -126,7 +126,7 @@ Test suite with 10 tests to validate integration:
 
 Automated rebuild script from scratch:
 - Stop and remove containers + volumes
-- Clean Vulnerator images
+- Clean Coresec images
 - Create `docker-compose.tmp.yml` without `platforms:` (fix for systems without buildx)
 - Rebuild without cache
 - Start everything
@@ -222,20 +222,20 @@ Kanban allows multi-profile coordination, but this branch uses **mono-profile** 
 
 ```bash
 # Create specialized profiles
-hermes profile create vulnerator-observe --clone
-hermes profile create vulnerator-orient --clone
-hermes profile create vulnerator-act --clone
+hermes profile create coresec-observe --clone
+hermes profile create coresec-orient --clone
+hermes profile create coresec-act --clone
 
 # Start gateways
-hermes -p vulnerator-observe gateway start &
-hermes -p vulnerator-orient gateway start &
-hermes -p vulnerator-act gateway start &
+hermes -p coresec-observe gateway start &
+hermes -p coresec-orient gateway start &
+hermes -p coresec-act gateway start &
 
 # Conductor creates tasks with specific assignee
 kanban_create(
     goal="OBSERVE: scan complete /24",
     board="engagement-internal-network",
-    assignee="vulnerator-observe"  # auto-dispatch
+    assignee="coresec-observe"  # auto-dispatch
 )
 ```
 
@@ -343,7 +343,7 @@ kali:
 ### Short term (next branch)
 - [ ] Add persistent volume for `/artifacts` in `kali`
 - [ ] `kanban-pentest` skill that automates setup of 5 tasks (OBSERVE→REPORT)
-- [ ] Integrate Kanban board in Vulnerator Dashboard skin
+- [ ] Integrate Kanban board in Coresec Dashboard skin
 
 ### Medium term
 - [ ] Multi-profile: specialized profiles (recon, exploit, post-exploit)

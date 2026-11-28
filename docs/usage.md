@@ -17,7 +17,7 @@ and runs tools on Kali directly via `kali_run` (talking to `kali:8900`). The con
 ## 2. From an MCP client — recommended for assistants
 
 If your tooling speaks **MCP** (Claude Code, Kiro, Cursor, BugTraceAI, …), the stack ships
-**`vulnerator-mcp`** (`docker/mcp/`): a thin MCP server that wraps Hermes' runs API and exposes it
+**`coresec-mcp`** (`docker/mcp/`): a thin MCP server that wraps Hermes' runs API and exposes it
 as MCP tools. It wraps, it does **not** replace, the HTTP API — it exposes **only** the runs
 lifecycle, so the client stays a trigger/observer and never the brain. It never exposes
 `/v1/chat/completions` or any raw `kali_run`.
@@ -41,20 +41,20 @@ Zero network surface: the client spawns the server as a subprocess over stdin/st
 no token, no port. Build the image once and add an `mcpServers` entry:
 
 ```sh
-docker build -f docker/mcp/Dockerfile -t vulnerator-ai-mcp:dev .
+docker build -f docker/mcp/Dockerfile -t coresec-ai-mcp:dev .
 ```
 
 ```json
 {
   "mcpServers": {
-    "vulnerator-mcp": {
+    "coresec-mcp": {
       "command": "docker",
       "args": [
         "run", "-i", "--rm",
         "--add-host", "host.docker.internal:host-gateway",
         "-e", "HERMES_API_SERVER_KEY",
         "-e", "HERMES_API_BASE_URL=http://host.docker.internal:8642",
-        "vulnerator-ai-mcp:dev"
+        "coresec-ai-mcp:dev"
       ],
       "env": { "HERMES_API_SERVER_KEY": "<your HERMES_API_SERVER_KEY>" }
     }
@@ -69,17 +69,17 @@ above is what makes it resolve (or point `HERMES_API_BASE_URL` at the host's rea
 ### In-docker / remote — streamable-HTTP (up by default)
 
 The streamable-HTTP service is part of the default stack, reachable on the internal network at
-`http://vulnerator-mcp:8700` (an in-docker consumer like a BugTraceAI container reaches it there
-with no extra steps). It is **fail-closed** on `VULNERATOR_MCP_INBOUND_TOKEN` (`docker compose up`
-aborts without it) and every request must carry `Authorization: Bearer <VULNERATOR_MCP_INBOUND_TOKEN>`
+`http://coresec-mcp:8700` (an in-docker consumer like a BugTraceAI container reaches it there
+with no extra steps). It is **fail-closed** on `CORESEC_MCP_INBOUND_TOKEN` (`docker compose up`
+aborts without it) and every request must carry `Authorization: Bearer <CORESEC_MCP_INBOUND_TOKEN>`
 (the `/healthz` route is the one exception). Host publication is **off by default** — set
-`VULNERATOR_MCP_HOST_PORT` and uncomment the service's `ports:` block in `docker-compose.yml` to
+`CORESEC_MCP_HOST_PORT` and uncomment the service's `ports:` block in `docker-compose.yml` to
 publish on a controlled machine. See [`security.md`](security.md) for the threat model.
 
 ## 3. Raw HTTP API (`:8642`)
 
 For CI scripts or plain `curl`, Hermes exposes an OpenAI-compatible API server directly on `:8642`
-(the same endpoints `vulnerator-mcp` wraps). Full reference — access modes, the runs flow,
+(the same endpoints `coresec-mcp` wraps). Full reference — access modes, the runs flow,
 `chat/completions`, and the request/response contract — in [`http-api.md`](http-api.md).
 
 # Recon & fingerprint tools

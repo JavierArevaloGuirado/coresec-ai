@@ -188,12 +188,12 @@ def test_corrupted_server_fails_the_tools_check(tmp_path, monkeypatch, capsys):
     (root / "docker" / "kali").mkdir(parents=True)
     (root / "docker" / "mcp").mkdir(parents=True)
     (root / "docker" / "kali" / "kali_mcp_server.py").write_bytes(b"\xff\xfe\x00\x01")
-    (root / "docker" / "mcp" / "vulnerator_mcp_server.py").write_text(
+    (root / "docker" / "mcp" / "coresec_mcp_server.py").write_text(
         "def ok():\n    pass\n", encoding="utf-8"
     )
     monkeypatch.setattr(smoke, "KALI_SERVER", root / "docker" / "kali" / "kali_mcp_server.py")
     monkeypatch.setattr(
-        smoke, "VULN_SERVER", root / "docker" / "mcp" / "vulnerator_mcp_server.py"
+        smoke, "VULN_SERVER", root / "docker" / "mcp" / "coresec_mcp_server.py"
     )
 
     report = smoke.Report()
@@ -211,12 +211,12 @@ def test_corrupted_server_fails_the_map_check(tmp_path, monkeypatch, capsys):
     (root / "docker" / "kali").mkdir(parents=True)
     (root / "docker" / "mcp").mkdir(parents=True)
     (root / "docker" / "kali" / "kali_mcp_server.py").write_bytes(b"\xff\xfe\x00\x01")
-    (root / "docker" / "mcp" / "vulnerator_mcp_server.py").write_text(
+    (root / "docker" / "mcp" / "coresec_mcp_server.py").write_text(
         "def ok():\n    pass\n", encoding="utf-8"
     )
     monkeypatch.setattr(smoke, "KALI_SERVER", root / "docker" / "kali" / "kali_mcp_server.py")
     monkeypatch.setattr(
-        smoke, "VULN_SERVER", root / "docker" / "mcp" / "vulnerator_mcp_server.py"
+        smoke, "VULN_SERVER", root / "docker" / "mcp" / "coresec_mcp_server.py"
     )
     monkeypatch.setattr(smoke, "MAP", root / "ARCHITECTURE_MAP.md")
     (root / "ARCHITECTURE_MAP.md").write_text(

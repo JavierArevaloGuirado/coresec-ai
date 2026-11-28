@@ -1,6 +1,6 @@
-# pinguinazo-ssti — SSTI lab for Vulnerator-AI
+# pinguinazo-ssti — SSTI lab for Coresec-AI
 # Inspired by the "Pinguinazo" machine from dockerlabs.es (© Mario's Penguin).
-# Reimplemented as a standalone lab integrated into the vulnerator-ai network.
+# Reimplemented as a standalone lab integrated into the coresec-ai network.
 #
 # Vulnerability: Flask/Jinja2 SSTI via render_template_string() with unsanitised input.
 # Attack path: SSTI → RCE → reverse shell → sudo java → root.

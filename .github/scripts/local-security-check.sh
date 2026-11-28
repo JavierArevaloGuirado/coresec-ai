@@ -20,7 +20,7 @@ if [[ "$1" == "--fix" ]]; then
 fi
 
 echo -e "${BLUE}╔════════════════════════════════════════════════════════════════╗${NC}"
-echo -e "${BLUE}║       🔐 LOCAL SECURITY CHECK - Vulnerator AI                 ║${NC}"
+echo -e "${BLUE}║       🔐 LOCAL SECURITY CHECK - Coresec AI                 ║${NC}"
 echo -e "${BLUE}╚════════════════════════════════════════════════════════════════╝${NC}"
 echo ""
 

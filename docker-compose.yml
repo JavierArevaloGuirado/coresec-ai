@@ -1,5 +1,5 @@
 # =============================================================================
-# vulnerator-ai — OODA pentest with Hermes talking DIRECTLY to Kali-MCP.
+# coresec-ai — OODA pentest with Hermes talking DIRECTLY to Kali-MCP.
 # =============================================================================
 # What it is: an OODA pentest loop driven by Hermes (nousresearch/hermes-agent)
 # that runs tools DIRECTLY via MCP servers (no intermediate core/API/UI):
@@ -29,7 +29,7 @@ services:
       platforms:
         - linux/arm64
         - linux/amd64
-    image: vulnerator-ai-kali:dev
+    image: coresec-ai-kali:dev
     environment:
       # --- AWS read-only (OPTIONAL in this product) ---
       # Prowler/ScoutSuite/Cloudsplaining run INSIDE this container. If you are going
@@ -86,7 +86,7 @@ services:
       CAIDO_PROXY_CAPTURE: "${CAIDO_PROXY_CAPTURE:-}"
       # Tuning (empty = built-in default): per-HTTP-call timeout in seconds (60), cap in bytes
       # of the response body returned by caido_request (20000), and the name of the project
-      # created when the instance has none ("vulnerator").
+      # created when the instance has none ("coresec").
       CAIDO_TIMEOUT: "${CAIDO_TIMEOUT:-}"
       CAIDO_MAX_RESPONSE_BYTES: "${CAIDO_MAX_RESPONSE_BYTES:-}"
       CAIDO_PROJECT: "${CAIDO_PROJECT:-}"
@@ -119,7 +119,7 @@ services:
 
   ooda-agent:
     # Official registry image (NOT built from this repo). PINNED to v0.23.0 (the first release
-    # with the Webapp, port 9120, and the session/run APIs vulnerator-web reads). The slim tag
+    # with the Webapp, port 9120, and the session/run APIs coresec-web reads). The slim tag
     # already ships the prebuilt Webapp; the `-desktop` variant only adds the VNC "Bot Screen"
     # this stack does not use. Override with HERMES_IMAGE in .env (e.g. to roll back:
     # HERMES_IMAGE=nousresearch/hermes-agent:v0.22.7), then `docker compose up -d ooda-agent`.
@@ -191,16 +191,16 @@ services:
             hermes config set model.default "$$OPENROUTER_MODEL" >/dev/null
           fi
         fi
-        # (c) print a custom Vulnerator startup banner before handing off to the gateway.
+        # (c) print a custom Coresec startup banner before handing off to the gateway.
         printf '\033[1;31m┌────────────────────────────────────────────────────────────┐\033[0m\n'
-        printf '\033[1;31m│\033[0m  \033[1;32m⚡ VULNERATOR-AI — OODA Pentest Engine\033[0m                     \033[1;31m│\033[0m\n'
-        printf '\033[1;31m│\033[0m  \033[2;37mkali-mcp · playwright-mcp · vulnerator-mcp\033[0m                \033[1;31m│\033[0m\n'
+        printf '\033[1;31m│\033[0m  \033[1;32m⚡ CORESEC-AI — OODA Pentest Engine\033[0m                     \033[1;31m│\033[0m\n'
+        printf '\033[1;31m│\033[0m  \033[2;37mkali-mcp · playwright-mcp · coresec-mcp\033[0m                \033[1;31m│\033[0m\n'
         printf '\033[1;31m└────────────────────────────────────────────────────────────┘\033[0m\n'
-        # (c2) brand the default profile as "Vulnerator" (display name; canonical id stays
+        # (c2) brand the default profile as "Coresec" (display name; canonical id stays
         #      'default') and install + select its pet (petdex gat-reaper) so both survive
         #      rebuilds and a clean volume. Non-fatal: a transient petdex/network hiccup must
         #      NOT abort container startup, hence the '|| true'.
-        hermes profile rename default Vulnerator >/dev/null 2>&1 || true
+        hermes profile rename default Coresec >/dev/null 2>&1 || true
         hermes pets install gat-reaper --select >/dev/null 2>&1 || true
         # (d) start the default profile gateway: foreground (live container) + API server.
         exec hermes gateway run
@@ -208,12 +208,12 @@ services:
       # --- Hermes Web Dashboard (OPT-IN via HERMES_DASHBOARD=1) -------------------
       # The s6-managed dashboard service only starts when HERMES_DASHBOARD is truthy.
       # Auth for non-loopback binding is provided via basic auth env vars.
-      # Credentials default to admin/vulnerator; override in .env if needed.
+      # Credentials default to admin/coresec; override in .env if needed.
       HERMES_DASHBOARD: "1"
       HERMES_DASHBOARD_HOST: "0.0.0.0"
       HERMES_DASHBOARD_PORT: "9119"
       HERMES_DASHBOARD_BASIC_AUTH_USERNAME: "${HERMES_DASHBOARD_USER:-admin}"
-      HERMES_DASHBOARD_BASIC_AUTH_PASSWORD: "${HERMES_DASHBOARD_PASSWORD:-vulnerator}"
+      HERMES_DASHBOARD_BASIC_AUTH_PASSWORD: "${HERMES_DASHBOARD_PASSWORD:-coresec}"
       # Hermes API server key — required (fail-closed): min 8 chars. TWO paths are
       # needed: the command writes it into platforms.api_server.key (to start the
       # API server) and API_SERVER_KEY validates it on every request (to authenticate the Bearer).
@@ -267,7 +267,7 @@ services:
       # Configurable with HERMES_DASHBOARD_HOST_PORT in .env; default 9119.
       - "${HERMES_DASHBOARD_HOST_PORT:-9119}:9119"
       # Webapp — the Desktop workspace in a browser (config.yaml `webapp.enabled: true`, host
-      # 0.0.0.0, port 9120). Sign in with the dashboard account (admin / vulnerator). Requires
+      # 0.0.0.0, port 9120). Sign in with the dashboard account (admin / coresec). Requires
       # Hermes >= 0.23 (the image is pinned to v0.23.0, see `image:` above). Configurable with
       # HERMES_WEBAPP_HOST_PORT in .env; default 9120. SECURITY: a signed-in Webapp user can run
       # commands as the account running the no-guardrails agent — keep this on a controlled host.
@@ -331,7 +331,7 @@ services:
     # NO ports section: the browser MCP is NOT published to the host; internal docker network only.
     restart: unless-stopped
 
-  vulnerator-mcp:
+  coresec-mcp:
     # 4th container (DEFAULT): a thin MCP front door over Hermes' :8642 runs API so external
     # MCP clients (Claude Code / Kiro / BugTraceAI) can trigger/observe/steer/stop a pentest
     # as MCP tools. It is UP BY DEFAULT because the product's intended UX is driving the engine
@@ -339,9 +339,9 @@ services:
     # lifecycle (no raw kali_run, no /v1/chat/completions) so the client stays a trigger/observer,
     # never the brain.
     #
-    # SECURITY: this service is FAIL-CLOSED on VULNERATOR_MCP_INBOUND_TOKEN — it will NOT start
+    # SECURITY: this service is FAIL-CLOSED on CORESEC_MCP_INBOUND_TOKEN — it will NOT start
     # without it (both at the compose `:?` level below and inside the server). That token gates
-    # the clients -> vulnerator-mcp edge ONLY; it is a SEPARATE token from HERMES_API_SERVER_KEY
+    # the clients -> coresec-mcp edge ONLY; it is a SEPARATE token from HERMES_API_SERVER_KEY
     # and does NOT re-protect the pre-existing :8642 host exposure (which stays under its own
     # Bearer). By default NO host port is published (internal docker network only, like
     # playwright-mcp). This MCP layer adds REACHABILITY, not safety: the engine has no
@@ -354,29 +354,29 @@ services:
       platforms:
         - linux/arm64
         - linux/amd64
-    image: vulnerator-ai-mcp:dev
+    image: coresec-ai-mcp:dev
     environment:
       # Upstream hop to Hermes by service DNS (internal docker network).
       HERMES_API_BASE_URL: "http://ooda-agent:8642"
       # Upstream PASS-THROUGH Bearer — fail-closed `:?` like the base ooda-agent.
       HERMES_API_SERVER_KEY: "${HERMES_API_SERVER_KEY:?Missing HERMES_API_SERVER_KEY - generate one with 'openssl rand -hex 32' (min 8 chars) and put it in .env}"
-      # INBOUND token (clients -> vulnerator-mcp). REQUIRED, fail-closed `:?`: bringing the
+      # INBOUND token (clients -> coresec-mcp). REQUIRED, fail-closed `:?`: bringing the
       # default stack up without it aborts with a clear message (defense in depth: compose +
       # process). SEPARATE from HERMES_API_SERVER_KEY (gates a different edge). stdio mode does
       # NOT need it, but the default-up streamable-http service does.
-      VULNERATOR_MCP_INBOUND_TOKEN: "${VULNERATOR_MCP_INBOUND_TOKEN:?Missing VULNERATOR_MCP_INBOUND_TOKEN - generate one with 'openssl rand -hex 32' and put it in .env (required by the streamable-http MCP service, which comes up by default)}"
-      VULNERATOR_MCP_TRANSPORT: "streamable-http"
+      CORESEC_MCP_INBOUND_TOKEN: "${CORESEC_MCP_INBOUND_TOKEN:?Missing CORESEC_MCP_INBOUND_TOKEN - generate one with 'openssl rand -hex 32' and put it in .env (required by the streamable-http MCP service, which comes up by default)}"
+      CORESEC_MCP_TRANSPORT: "streamable-http"
       # Bind INSIDE the container (not a host publication).
-      VULNERATOR_MCP_HOST: "0.0.0.0"
-      VULNERATOR_MCP_PORT: "8700"
+      CORESEC_MCP_HOST: "0.0.0.0"
+      CORESEC_MCP_PORT: "8700"
     # Host publication is OPT-IN and OFF by default: with NO ports: block the service is
-    # reachable ONLY on the internal docker network (http://vulnerator-mcp:8700), exactly like
+    # reachable ONLY on the internal docker network (http://coresec-mcp:8700), exactly like
     # playwright-mcp/juice-shop. To publish on a CONTROLLED machine, UNCOMMENT the block below
-    # (optionally set VULNERATOR_MCP_HOST_PORT in .env; empty => the 8700 default). Publishing
+    # (optionally set CORESEC_MCP_HOST_PORT in .env; empty => the 8700 default). Publishing
     # exposes the no-guardrails engine's trigger API to the host — do it deliberately and keep
     # the inbound token secret. (Do NOT use ":8700": that publishes on a RANDOM host port.)
     # ports:
-    #   - "${VULNERATOR_MCP_HOST_PORT:-8700}:8700"
+    #   - "${CORESEC_MCP_HOST_PORT:-8700}:8700"
     depends_on:
       # service_started (implicit): the base ooda-agent defines NO healthcheck, so
       # service_healthy is not usable against it. Readiness is handled at the tool layer: every
@@ -388,14 +388,14 @@ services:
     # route, which the auth middleware leaves open with an exact-match carve-out (no token
     # needed). "/" is the MCP endpoint and DOES require the token.
     healthcheck:
-      test: ["CMD", "python3", "-c", "import sys,os,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:%s/healthz' % os.environ.get('VULNERATOR_MCP_PORT','8700'), timeout=3).status==200 else 1)"]
+      test: ["CMD", "python3", "-c", "import sys,os,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:%s/healthz' % os.environ.get('CORESEC_MCP_PORT','8700'), timeout=3).status==200 else 1)"]
       interval: 15s
       timeout: 5s
       retries: 5
       start_period: 20s
 
-  vulnerator-web:
-    # 5th container (DEFAULT): Vulnerator's own web GUI (http://localhost:9100) — the operator
+  coresec-web:
+    # 5th container (DEFAULT): Coresec's own web GUI (http://localhost:9100) — the operator
     # console of the OODA loop. OBSERVER ONLY: it reads Hermes' session API (:8642, every
     # session — API runs, TUI, Webapp and delegated subagents) and Caido's history, and shows:
     #   - Terminal: the live OODA loop (status lines, reasoning, every tool call + its output);
@@ -408,11 +408,11 @@ services:
     #     /data/pocs as asciinema .cast + Markdown automatically;
     #   - Hermes: links/embeds of the Hermes Dashboard (:9119, Kanban) and Webapp (:9120).
     # It never triggers, steers or stops a run. Terminal client of the same stream:
-    #   docker compose exec vulnerator-web python3 vulnerator_watch.py
+    #   docker compose exec coresec-web python3 coresec_watch.py
     #
     # SECURITY: HTTP Basic auth on every route but /healthz, fail-closed (no password -> the
     # process refuses to start). It REUSES the Hermes dashboard account by default (admin /
-    # vulnerator) — change HERMES_DASHBOARD_USER/PASSWORD (or VULNERATOR_WEB_USER/PASSWORD) in
+    # coresec) — change HERMES_DASHBOARD_USER/PASSWORD (or CORESEC_WEB_USER/PASSWORD) in
     # .env. The GUI shows raw tool output and evidence of the engagement: publish :9100 only on a
     # controlled machine (prefer an SSH tunnel / trusted VPN).
     build:
@@ -421,7 +421,7 @@ services:
       platforms:
         - linux/arm64
         - linux/amd64
-    image: vulnerator-ai-web:dev
+    image: coresec-ai-web:dev
     # OPT-IN: only starts with the `web` profile (`docker compose --profile web up -d`).
     # The default stack (no profile) is the minimal agent/API path — no console, no screens.
     profiles: ["web"]
@@ -429,28 +429,28 @@ services:
       HERMES_API_BASE_URL: "http://ooda-agent:8642"
       # Read-only use of Hermes' session API; same Bearer as the rest of the stack (fail-closed).
       HERMES_API_SERVER_KEY: "${HERMES_API_SERVER_KEY:?Missing HERMES_API_SERVER_KEY - generate one with 'openssl rand -hex 32' (min 8 chars) and put it in .env}"
-      VULNERATOR_WEB_USER: "${VULNERATOR_WEB_USER:-${HERMES_DASHBOARD_USER:-admin}}"
-      VULNERATOR_WEB_PASSWORD: "${VULNERATOR_WEB_PASSWORD:-${HERMES_DASHBOARD_PASSWORD:-vulnerator}}"
+      CORESEC_WEB_USER: "${CORESEC_WEB_USER:-${HERMES_DASHBOARD_USER:-admin}}"
+      CORESEC_WEB_PASSWORD: "${CORESEC_WEB_PASSWORD:-${HERMES_DASHBOARD_PASSWORD:-coresec}}"
       # Credential-free access (official): 0 disables the GUI's Basic auth. Publish :9100 only
       # on a controlled machine if you disable it.
-      VULNERATOR_WEB_AUTH: "${VULNERATOR_WEB_AUTH:-1}"
+      CORESEC_WEB_AUTH: "${CORESEC_WEB_AUTH:-1}"
       # Report trigger (POST /api/report): 1 (default) keeps the "Generate report" button
       # active; 0 leaves the console in OBSERVER-ONLY mode (button hidden, route 403).
-      VULNERATOR_WEB_ALLOW_TRIGGER: "${VULNERATOR_WEB_ALLOW_TRIGGER:-1}"
+      CORESEC_WEB_ALLOW_TRIGGER: "${CORESEC_WEB_ALLOW_TRIGGER:-1}"
       # Report: engagement / client / operator. EMPTY by default (no real data in the
       # repo); the GUI derives the engagement from the findings' engagement_id, and client/operator
       # only appear if you define them in your .env (git-ignored).
-      VULNERATOR_WEB_ENGAGEMENT: "${VULNERATOR_WEB_ENGAGEMENT:-}"
-      VULNERATOR_WEB_CLIENT: "${VULNERATOR_WEB_CLIENT:-}"
-      VULNERATOR_WEB_OPERATOR: "${VULNERATOR_WEB_OPERATOR:-}"
+      CORESEC_WEB_ENGAGEMENT: "${CORESEC_WEB_ENGAGEMENT:-}"
+      CORESEC_WEB_CLIENT: "${CORESEC_WEB_CLIENT:-}"
+      CORESEC_WEB_OPERATOR: "${CORESEC_WEB_OPERATOR:-}"
       # Caido master switch: the history feed (Copilot) + the pre-authenticated UI proxy
       # (Screens). Empty/1 => on; 0 turns it ALL off.
-      VULNERATOR_WEB_CAIDO_FEED: "${VULNERATOR_WEB_CAIDO_FEED:-1}"
+      CORESEC_WEB_CAIDO_FEED: "${CORESEC_WEB_CAIDO_FEED:-1}"
       CAIDO_URL: "${CAIDO_URL:-http://caido:8080}"
       CAIDO_PROJECT: "${CAIDO_PROJECT:-}"
       # Session poll interval (seconds). Hermes persists each tool call BEFORE running it and
       # its result right after, so this is the GUI's latency.
-      VULNERATOR_WEB_POLL_SECONDS: "${VULNERATOR_WEB_POLL_SECONDS:-1.5}"
+      CORESEC_WEB_POLL_SECONDS: "${CORESEC_WEB_POLL_SECONDS:-1.5}"
       # Host ports of the Hermes UIs, so the GUI builds links the BROWSER can open
       # (it reuses the hostname you used to reach :9100). Internal URLs are only for the
       # "online / unavailable" probe.
@@ -468,12 +468,12 @@ services:
       CAIDO_DIRECTOR_PUBLIC_PORT: "${CAIDO_DIRECTOR_HOST_PORT:-6090}"
       CAIDO_DIRECTOR_INTERNAL_URL: "http://caido-director:6080/"
     ports:
-      - "${VULNERATOR_WEB_HOST_PORT:-9100}:9100"
-      # Pre-authenticated (guest) Caido UI served by vulnerator-web -> host CAIDO_HOST_PORT.
+      - "${CORESEC_WEB_HOST_PORT:-9100}:9100"
+      # Pre-authenticated (guest) Caido UI served by coresec-web -> host CAIDO_HOST_PORT.
       - "${CAIDO_HOST_PORT:-7010}:7001"
     volumes:
       # Trace store (SQLite) + recorded PoCs. NAMED so history survives recreates.
-      - vulnerator-web-data:/data
+      - coresec-web-data:/data
       # Engagement artifacts (read-only): the GUI serves the report (severities.json,
       # pentest-report.md/.html) that the agent writes to the shared kali-artifacts volume.
       - kali-artifacts:/artifacts:ro
@@ -483,7 +483,7 @@ services:
       - ooda-agent
     restart: unless-stopped
     healthcheck:
-      test: ["CMD", "python3", "-c", "import sys,os,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:%s/healthz' % os.environ.get('VULNERATOR_WEB_PORT','9100'), timeout=3).status==200 else 1)"]
+      test: ["CMD", "python3", "-c", "import sys,os,urllib.request; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:%s/healthz' % os.environ.get('CORESEC_WEB_PORT','9100'), timeout=3).status==200 else 1)"]
       interval: 15s
       timeout: 5s
       retries: 5
@@ -492,7 +492,7 @@ services:
   browser-view:
     # VISIBLE browser for demos: on-screen Chromium (Xvfb) + x11vnc + noVNC. playwright-mcp
     # drives it over CDP (via an internal proxy that works around Chrome's anti-rebinding
-    # protection), and the operator watches it over noVNC embedded in vulnerator-web ("Screens"
+    # protection), and the operator watches it over noVNC embedded in coresec-web ("Screens"
     # tab). Observer: the agent browses here just as before; only now it is VISIBLE.
     #
     # SECURITY: the browser's debugging port (CDP) is NOT published to the host or to anyone except
@@ -504,7 +504,7 @@ services:
       platforms:
         - linux/arm64
         - linux/amd64
-    image: vulnerator-ai-browser-view:dev
+    image: coresec-ai-browser-view:dev
     # OPT-IN: visible-browser screen, only with the `web` profile. Not part of the default stack.
     profiles: ["web"]
     environment:
@@ -515,9 +515,9 @@ services:
       BROWSER_VIEW_PROXY: "${BROWSER_VIEW_PROXY:-}"
       # The target watcher (browser_reset.py) polls the console with these credentials
       # to know when a new engagement starts and reset the browser to the welcome page.
-      GUI_BASE: "${GUI_BASE:-http://vulnerator-web:9100}"
-      VULNERATOR_WEB_USER: "${VULNERATOR_WEB_USER:-${HERMES_DASHBOARD_USER:-admin}}"
-      VULNERATOR_WEB_PASSWORD: "${VULNERATOR_WEB_PASSWORD:-${HERMES_DASHBOARD_PASSWORD:-vulnerator}}"
+      GUI_BASE: "${GUI_BASE:-http://coresec-web:9100}"
+      CORESEC_WEB_USER: "${CORESEC_WEB_USER:-${HERMES_DASHBOARD_USER:-admin}}"
+      CORESEC_WEB_PASSWORD: "${CORESEC_WEB_PASSWORD:-${HERMES_DASHBOARD_PASSWORD:-coresec}}"
     # On-screen Chromium needs generous shared memory (otherwise it hangs when rendering).
     shm_size: "512m"
     ports:
@@ -536,7 +536,7 @@ services:
     # Re-stages in the Caido UI the actions Hermes performs via the API (caido_* tools): it opens
     # the created Replay session, types the HTTPQL filter, opens the packet from the history, etc.,
     # to SEE what it does with Caido as if it were operated by hand. On-screen Chromium (Xvfb) +
-    # noVNC driven by a controller (Playwright/CDP) that follows vulnerator-web's stream.
+    # noVNC driven by a controller (Playwright/CDP) that follows coresec-web's stream.
     # Observer: it only mirrors; it does not launch or direct the agent. Only noVNC (:6090) goes to the host.
     build:
       context: docker/caido-director
@@ -544,22 +544,22 @@ services:
       platforms:
         - linux/arm64
         - linux/amd64
-    image: vulnerator-ai-caido-director:dev
+    image: coresec-ai-caido-director:dev
     # OPT-IN: Caido-UI mirror screen, only with the `web` profile. Not part of the default stack.
     profiles: ["web"]
     environment:
-      GUI_BASE: "${GUI_BASE:-http://vulnerator-web:9100}"
-      # Pre-authenticated Caido UI served by vulnerator-web (proxy with a guest token).
-      CAIDO_UI_URL: "http://vulnerator-web:7001/"
-      VULNERATOR_WEB_USER: "${VULNERATOR_WEB_USER:-${HERMES_DASHBOARD_USER:-admin}}"
-      VULNERATOR_WEB_PASSWORD: "${VULNERATOR_WEB_PASSWORD:-${HERMES_DASHBOARD_PASSWORD:-vulnerator}}"
+      GUI_BASE: "${GUI_BASE:-http://coresec-web:9100}"
+      # Pre-authenticated Caido UI served by coresec-web (proxy with a guest token).
+      CAIDO_UI_URL: "http://coresec-web:7001/"
+      CORESEC_WEB_USER: "${CORESEC_WEB_USER:-${HERMES_DASHBOARD_USER:-admin}}"
+      CORESEC_WEB_PASSWORD: "${CORESEC_WEB_PASSWORD:-${HERMES_DASHBOARD_PASSWORD:-coresec}}"
       # Choreography pace (seconds between micro-actions). Higher = slower and more legible.
       CAIDO_DIRECTOR_STEP: "${CAIDO_DIRECTOR_STEP:-1.4}"
     shm_size: "512m"
     ports:
       - "${CAIDO_DIRECTOR_HOST_PORT:-6090}:6080"
     depends_on:
-      - vulnerator-web
+      - coresec-web
     restart: unless-stopped
     healthcheck:
       test: ["CMD", "sh", "-c", "python3 -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:6080/', timeout=3)\" || exit 1"]
@@ -630,7 +630,7 @@ services:
       - --ui-domain
       - caido
       # Domains the operator's BROWSER uses to reach the port published below (the UI
-      # embedded in vulnerator-web). Without them Caido rejects the request due to anti-DNS-rebinding
+      # embedded in coresec-web). Without them Caido rejects the request due to anti-DNS-rebinding
       # ("Domain not allowed"). Add here the extra host you serve the console on if it isn't
       # localhost (e.g. the VM's IP).
       - --ui-domain
@@ -648,7 +648,7 @@ services:
       # container are lost on each `up`. NAMED volume (not a bind-mount) by the same WAL/
       # virtiofs discipline the rest of the stack follows.
       - caido-data:/home/caido/.local/share/caido
-    # The Caido UI is NOT published directly: vulnerator-web serves it pre-authenticated as a guest
+    # The Caido UI is NOT published directly: coresec-web serves it pre-authenticated as a guest
     # (auto-login, no onboarding) on its own port, and that is the one that gets published (CAIDO_HOST_PORT).
     # This way the "Screens" tab opens Caido already signed in with the engagement's traffic.
     healthcheck:
@@ -671,5 +671,5 @@ volumes:
   kali-artifacts:
   # Caido projects/sessions/token — persisted across recreates (see the caido service).
   caido-data:
-  # vulnerator-web trace store (SQLite) + recorded PoCs (.cast/.md) — persisted across recreates.
-  vulnerator-web-data:
+  # coresec-web trace store (SQLite) + recorded PoCs (.cast/.md) — persisted across recreates.
+  coresec-web-data:

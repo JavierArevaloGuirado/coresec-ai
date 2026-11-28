@@ -1,4 +1,4 @@
-"""Tests for the ``vulnerator_watch`` CLI (SSE parser, terminal sanitizing and formatting)."""
+"""Tests for the ``coresec_watch`` CLI (SSE parser, terminal sanitizing and formatting)."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-import vulnerator_watch as vw  # noqa: E402
+import coresec_watch as vw  # noqa: E402
 
 P = vw.Painter(False)
 

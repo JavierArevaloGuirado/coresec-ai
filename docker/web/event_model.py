@@ -46,7 +46,7 @@ TEXT_MAX = 64 * 1024
 SUMMARY_MAX = 240
 
 # Prefixes Hermes uses to name the tools of each MCP server in the profile.
-_MCP_PREFIXES = ("mcp_kali_", "mcp_playwright_", "mcp_vulnerator_", "mcp_")
+_MCP_PREFIXES = ("mcp_kali_", "mcp_playwright_", "mcp_coresec_", "mcp_")
 
 # Args fields that best summarize a call, in order of preference.
 _SUMMARY_KEYS = (

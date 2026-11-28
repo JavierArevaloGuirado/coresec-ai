@@ -185,7 +185,7 @@ jobs:
         with:
           context: .
           file: docker/${{ matrix.image }}/Dockerfile
-          tags: vulnerator-${{ matrix.image }}:test
+          tags: coresec-${{ matrix.image }}:test
           load: true
           cache-from: type=local,src=/tmp/.buildx-cache
           cache-to: type=local,dest=/tmp/.buildx-cache-new,mode=max
@@ -193,7 +193,7 @@ jobs:
       - name: Run Trivy vulnerability scanner on ${{ matrix.image }}
         uses: aquasecurity/trivy-action@master
         with:
-          image-ref: 'vulnerator-${{ matrix.image }}:test'
+          image-ref: 'coresec-${{ matrix.image }}:test'
           format: 'sarif'
           output: 'trivy-${{ matrix.image }}-results.sarif'
           severity: 'CRITICAL,HIGH'

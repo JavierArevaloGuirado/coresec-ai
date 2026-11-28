@@ -1,4 +1,4 @@
-# 🔐 Security Pipeline - Vulnerator AI
+# 🔐 Security Pipeline - Coresec AI
 
 ## Overview
 
@@ -50,8 +50,8 @@ This project implements a **complete, free security pipeline** using GitHub Acti
   - Vulnerabilities in dependencies
   - Misconfigurations
 - **Scanned images**:
-  - `vulnerator-kali`
-  - `vulnerator-mcp`
+  - `coresec-kali`
+  - `coresec-mcp`
 - **When it runs**: On every PR
 - **Configuration**: `.github/workflows/security.yml` (job: `docker-scan`)
 - **Severity**: Reports CRITICAL and HIGH only

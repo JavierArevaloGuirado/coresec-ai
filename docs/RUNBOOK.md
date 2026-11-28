@@ -1,7 +1,7 @@
-# RUNBOOK — Vulnerator-AI with web console, live screens and Caido director
+# RUNBOOK — Coresec-AI with web console, live screens and Caido director
 
 Guide to bring **everything up from scratch** (clean clone of the repo) and have it working. It covers
-what's new: the **web console** (`vulnerator-web`), the **visible browser** (`browser-view`), the **Caido
+what's new: the **web console** (`coresec-web`), the **visible browser** (`browser-view`), the **Caido
 director** (`caido-director`) and Hermes **v0.23.0**. Written for the operator.
 
 > This documents the state of the working branch. Nothing has been pushed to GitHub yet.
@@ -12,17 +12,17 @@ director** (`caido-director`) and Hermes **v0.23.0**. Written for the operator.
 
 | Service | Image | Host port | What it is |
 |---|---|---|---|
-| `kali` | `vulnerator-ai-kali:dev` (build) | 8900 | Tools runtime (nmap, whatweb, sqlmap, Caido client…) via kali-mcp. |
+| `kali` | `coresec-ai-kali:dev` (build) | 8900 | Tools runtime (nmap, whatweb, sqlmap, Caido client…) via kali-mcp. |
 | `ooda-agent` | `nousresearch/hermes-agent:v0.23.0` | 8642 (API), 9119 (dashboard), 9120 (webapp) | The OODA brain (Hermes). |
 | `playwright-mcp` | `mcr.microsoft.com/playwright/mcp` | — (internal) | The agent's browser. **Drives the `browser-view` browser over CDP.** |
-| `vulnerator-mcp` | `vulnerator-ai-mcp:dev` (build) | — (internal) | MCP front door over the runs API. |
-| `vulnerator-web` | `vulnerator-ai-web:dev` (build) | **9100** (GUI), 7010 (Caido pre-auth) | **The web console.** It also serves the Caido UI pre-authenticated as a guest. |
-| `browser-view` | `vulnerator-ai-browser-view:dev` (build) | 6080 (noVNC) | **Visible** Chromium the agent drives; watched over noVNC in the console. |
-| `caido-director` | `vulnerator-ai-caido-director:dev` (build) | 6090 (noVNC) | Re-stages in the Caido UI what the agent does with it. |
+| `coresec-mcp` | `coresec-ai-mcp:dev` (build) | — (internal) | MCP front door over the runs API. |
+| `coresec-web` | `coresec-ai-web:dev` (build) | **9100** (GUI), 7010 (Caido pre-auth) | **The web console.** It also serves the Caido UI pre-authenticated as a guest. |
+| `browser-view` | `coresec-ai-browser-view:dev` (build) | 6080 (noVNC) | **Visible** Chromium the agent drives; watched over noVNC in the console. |
+| `caido-director` | `coresec-ai-caido-director:dev` (build) | 6090 (noVNC) | Re-stages in the Caido UI what the agent does with it. |
 | `caido` + `caido-init` | `caido/caido:0.59.0` | — (internal) | Web toolkit (proxy/Replay/Automate/Intercept). |
 | `juice-shop` (optional, lab) | `bkimminich/juice-shop` | — (internal) | Practice target; only with `docker-compose.target.yml`. |
 
-**Own images to build:** `kali`, `vulnerator-mcp`, `vulnerator-web`, `browser-view`,
+**Own images to build:** `kali`, `coresec-mcp`, `coresec-web`, `browser-view`,
 `caido-director`. The rest are pulled.
 
 ---
@@ -41,7 +41,7 @@ director** (`caido-director`) and Hermes **v0.23.0**. Written for the operator.
 Copy the template and fill in the essentials:
 
 ```sh
-cd ~/vulnerator-ai-work          # your clone of the repo
+cd ~/coresec-ai-work          # your clone of the repo
 cp .env.example .env
 chmod 600 .env
 ```
@@ -56,7 +56,7 @@ OPENROUTER_API_KEY=sk-or-v1-....................................................
 HERMES_API_SERVER_KEY=<64 hex>
 
 # Inbound token for the MCP front door. Generate a different one:  openssl rand -hex 32
-VULNERATOR_MCP_INBOUND_TOKEN=<64 hex>
+CORESEC_MCP_INBOUND_TOKEN=<64 hex>
 ```
 
 > Generate the two keys with `openssl rand -hex 32` (a different one for each).
@@ -73,7 +73,7 @@ CAIDO_PROXY_CAPTURE=1
 ```
 
 **Optional** (they have sensible defaults; see `.env.example` for all of them):
-`VULNERATOR_WEB_PASSWORD` (console login; defaults to `vulnerator`),
+`CORESEC_WEB_PASSWORD` (console login; defaults to `coresec`),
 `HERMES_IMAGE` (defaults to `nousresearch/hermes-agent:v0.23.0`),
 `CAIDO_DIRECTOR_STEP` (director pacing), `*_HOST_PORT` ports.
 
@@ -91,7 +91,7 @@ That's why the reliable path is to build each image for your architecture with t
 ./build-local-images.sh
 ```
 
-(Equivalent to `docker build -f docker/<x>/Dockerfile -t vulnerator-ai-<x>:dev .` for the 5 images.)
+(Equivalent to `docker build -f docker/<x>/Dockerfile -t coresec-ai-<x>:dev .` for the 5 images.)
 
 > If your Docker **does** have buildx/containerd, you can skip this and use `docker compose up -d
 > --build` directly (or `./install.sh`).
@@ -136,9 +136,9 @@ that margin to leave the UI pre-authenticated and without onboarding (it does th
 
 The console is at **http://localhost:9100**.
 
-- **Own login** (user `admin` / password `vulnerator`, or whatever you set in
-  `VULNERATOR_WEB_USER`/`PASSWORD`). For credential-free access on a controlled machine,
-  `VULNERATOR_WEB_AUTH=0`.
+- **Own login** (user `admin` / password `coresec`, or whatever you set in
+  `CORESEC_WEB_USER`/`PASSWORD`). For credential-free access on a controlled machine,
+  `CORESEC_WEB_AUTH=0`.
 
 Tabs:
 - **Terminal** — the live OODA loop: phases, reasoning, every command with its output.
@@ -171,8 +171,8 @@ put its URL and narrow the scope to that host.
 
 Follow it **from the terminal** (CLI, pure stdlib):
 ```sh
-docker compose exec vulnerator-web python3 vulnerator_watch.py            # all sessions
-# or from the host:  python3 docker/web/vulnerator_watch.py --record-dir ./pocs
+docker compose exec coresec-web python3 coresec_watch.py            # all sessions
+# or from the host:  python3 docker/web/coresec_watch.py --record-dir ./pocs
 ```
 
 ---
@@ -197,7 +197,7 @@ then `OPENROUTER_API_KEY` is no longer required. (See `.env.example`.)
 - For Caido to have traffic to show: `BROWSER_VIEW_PROXY=http://caido:8080` and
   `CAIDO_PROXY_CAPTURE=1` in `.env` (§3).
 
-**Caido always enters as a guest, without onboarding** — it is handled in code: `vulnerator-web`
+**Caido always enters as a guest, without onboarding** — it is handled in code: `coresec-web`
 acts as a Caido proxy and injects a guest token and marks onboarding/analytics as done
 (see `docker/web/caido_proxy.py`). It survives deleting Caido's volume. Whoever wants their own
 Caido account configures it at install time (the `CAIDO_PAT` environment token).
@@ -235,9 +235,9 @@ For a demo from scratch with no trace of previous tests:
 # 1) stop active runs (if any): via the /v1/runs/<id>/stop API, or restart ooda-agent.
 # 2) delete state (Hermes sessions, the console's database, Caido traffic):
 docker compose down                         # stops the stack (keeps volumes)
-docker volume rm vulnerator-ai-work_hermes-data \
-                 vulnerator-ai-work_vulnerator-web-data \
-                 vulnerator-ai-work_caido-data
+docker volume rm coresec-ai-work_hermes-data \
+                 coresec-ai-work_coresec-web-data \
+                 coresec-ai-work_caido-data
 docker compose run --rm caido-init          # permissions for the new Caido volume
 docker compose up -d --no-build             # (+ -f docker-compose.target.yml for the lab)
 ```
@@ -247,7 +247,7 @@ is set up again on its own (code). Wait ~30-60 s for everything to be healthy be
 
 > Deleting `hermes-data` also resets Hermes' profile/Kanban (it is rebuilt on startup
 > from `./agent-ooda`). If you only want to clear the console and the traffic, delete only
-> `vulnerator-web-data` and `caido-data`.
+> `coresec-web-data` and `caido-data`.
 
 ---
 
@@ -256,8 +256,8 @@ is set up again on its own (code). Wait ~30-60 s for everything to be healthy be
 ```sh
 docker compose down -v                      # stops and deletes ALL volumes
 # (optional) delete the own images:
-docker image rm vulnerator-ai-kali:dev vulnerator-ai-mcp:dev vulnerator-ai-web:dev \
-                vulnerator-ai-browser-view:dev vulnerator-ai-caido-director:dev
+docker image rm coresec-ai-kali:dev coresec-ai-mcp:dev coresec-ai-web:dev \
+                coresec-ai-browser-view:dev coresec-ai-caido-director:dev
 # then: ./build-local-images.sh && docker compose up -d --no-build
 ```
 

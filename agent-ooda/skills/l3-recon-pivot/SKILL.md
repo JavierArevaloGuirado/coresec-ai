@@ -2,7 +2,7 @@
 name: l3-recon-pivot
 description: Enumerate layer-3 network topology behind NAT, validate findings, and recognize when a target is unreachable from your position.
 version: 0.1.0
-author: vulnerator-ai
+author: coresec-ai
 license: MIT
 metadata:
   hermes:

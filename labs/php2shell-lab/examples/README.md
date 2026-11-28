@@ -1,6 +1,6 @@
 # Exploitation examples — PHP2Shell Lab
 
-This directory contains **real reports** of successful exploits run by Vulnerator against the lab, as reference examples and validation that the attack chains are reproducible.
+This directory contains **real reports** of successful exploits run by Coresec against the lab, as reference examples and validation that the attack chains are reproducible.
 
 ---
 
@@ -8,7 +8,7 @@ This directory contains **real reports** of successful exploits run by Vulnerato
 
 **Engagement:** `ctf-php2shell-chainA`  
 **Date:** 21 October 2026
-**Attacker:** Vulnerator/Hermes (autonomous OODA agent)
+**Attacker:** Coresec/Hermes (autonomous OODA agent)
 **Result:** ✅ **RCE CONFIRMED** — arbitrary command execution as `www-data` (uid=33)
 
 ### Summary
@@ -59,7 +59,7 @@ The reports demonstrate that the lab is correctly configured and the chains are 
 
 ### 2. As a template for your own engagements
 
-The report format (`REPORT.md`) is Vulnerator's standard output. You can use it as a reference to:
+The report format (`REPORT.md`) is Coresec's standard output. You can use it as a reference to:
 - Structure your own pentest reports
 - See what evidence the agent collected (requests, responses, commands)
 - Understand the OODA flow (Observe → Orient → Decide → Act)
@@ -75,7 +75,7 @@ If you are developing detection rules (SIEM, IDS/IPS, WAF), the report documents
 
 ## Reproduce the exploitation manually
 
-If you want to replicate Chain A without Vulnerator, follow the guide in [`../TESTING.md`](../TESTING.md), section "Test 1: Chain A". The included Python script reproduces the report steps exactly.
+If you want to replicate Chain A without Coresec, follow the guide in [`../TESTING.md`](../TESTING.md), section "Test 1: Chain A". The included Python script reproduces the report steps exactly.
 
 Alternatively, use curl:
 
@@ -101,7 +101,7 @@ If you run other engagements (Chain C, Chain D, etc.) and want to document them:
 
 1. Download the report from the Kali container:
    ```bash
-   docker cp vulnerator-ai-kali-1:/artifacts/<engagement-id>/REPORT.md \
+   docker cp coresec-ai-kali-1:/artifacts/<engagement-id>/REPORT.md \
      labs/php2shell-lab/examples/<nombre-descriptivo>.md
    ```
 

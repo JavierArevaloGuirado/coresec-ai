@@ -1,6 +1,6 @@
-/* Vulnerator Console — frontend (vanilla, no dependencies).
+/* Coresec Console — frontend (vanilla, no dependencies).
  *
- * Data: vulnerator-web API (/api/*) + SSE stream (/api/stream, resumable).
+ * Data: coresec-web API (/api/*) + SSE stream (/api/stream, resumable).
  * Security: EVERYTHING coming from the agent/tools/Caido is UNTRUSTED DATA; it is ALWAYS
  * rendered with textContent via h(), never with innerHTML.
  */
@@ -205,7 +205,7 @@
       S.status = st;
       skew = st.now - Date.now() / 1000;
       // Observe-only mode: if the report trigger is disabled in the backend
-      // (VULNERATOR_WEB_ALLOW_TRIGGER=0), we hide the "Generate report" button.
+      // (CORESEC_WEB_ALLOW_TRIGGER=0), we hide the "Generate report" button.
       const gbtn = $("poc-genreport");
       if (gbtn) gbtn.hidden = (st.allow_trigger === false);
       const ing = st.ingest || {};

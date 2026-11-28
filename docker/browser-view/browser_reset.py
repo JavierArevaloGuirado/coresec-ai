@@ -7,7 +7,7 @@ so the screen stays showing the SITE OF THE PREVIOUS ENGAGEMENT (e.g. yesterday'
 login) while the new one is already underway against a different target. It looks "stuck"; in
 reality nobody is resetting it.
 
-This watcher polls the ``vulnerator-web`` sessions (same API the console consumes) and, as soon as
+This watcher polls the ``coresec-web`` sessions (same API the console consumes) and, as soon as
 the most active ROOT session changes (a new ``/v1/runs`` = a new engagement; delegating to a
 SUBAGENT of the SAME session does not count as "changing target"), it navigates all of Chrome's
 page tabs back to the neutral welcome screen. If Hermes has already started navigating in the new
@@ -30,9 +30,9 @@ import sys
 import urllib.error
 import urllib.request
 
-GUI_BASE = os.environ.get("GUI_BASE", "http://vulnerator-web:9100").rstrip("/")
-VULNERATOR_WEB_USER = os.environ.get("VULNERATOR_WEB_USER", "admin")
-VULNERATOR_WEB_PASSWORD = os.environ.get("VULNERATOR_WEB_PASSWORD", "")
+GUI_BASE = os.environ.get("GUI_BASE", "http://coresec-web:9100").rstrip("/")
+CORESEC_WEB_USER = os.environ.get("CORESEC_WEB_USER", "admin")
+CORESEC_WEB_PASSWORD = os.environ.get("CORESEC_WEB_PASSWORD", "")
 CHROME_HOST = "127.0.0.1"
 CHROME_PORT = 9223
 WELCOME_URL = os.environ.get("BROWSER_VIEW_WELCOME_URL", "file:///opt/browser-view/welcome.html")
@@ -93,7 +93,7 @@ def _get_chrome_json(path: str) -> list | dict:
 
 def _fetch_sessions() -> list[dict]:
     auth = base64.b64encode(
-        ("%s:%s" % (VULNERATOR_WEB_USER, VULNERATOR_WEB_PASSWORD)).encode()
+        ("%s:%s" % (CORESEC_WEB_USER, CORESEC_WEB_PASSWORD)).encode()
     ).decode()
     req = urllib.request.Request(
         GUI_BASE + "/api/sessions", headers={"Authorization": "Basic " + auth}
@@ -167,7 +167,7 @@ async def watch() -> None:
                 seen_any = True
             last = cur
         except urllib.error.URLError as exc:
-            log("vulnerator-web not responding yet: %s" % exc)
+            log("coresec-web not responding yet: %s" % exc)
         except Exception as exc:  # the watcher must not die from a one-off failure
             log("poll failed: %s" % exc)
         await asyncio.sleep(POLL_S)

@@ -1,5 +1,5 @@
 <!--
-  SOUL.md — identity/persona of vulnerator-ai's OODA executor.
+  SOUL.md — identity/persona of coresec-ai's OODA executor.
   Hermes loads it as the FIRST block of the system prompt (layer 1 of the assembly), cap ~20k chars.
   Source of the mechanism: prompt-assembly / profiles (official Hermes docs).
 

@@ -2,7 +2,7 @@
 
 Inspired by the [Pinguinazo](https://dockerlabs.es) machine from dockerlabs.es
 (© Mario's Penguin). Reimplemented as a self-contained lab integrated
-into the `vulnerator-ai_default` network so the kali container can both
+into the `coresec-ai_default` network so the kali container can both
 attack the target and receive the reverse shell.
 
 > Authorized use only. Run exclusively in a controlled local environment.
@@ -25,7 +25,7 @@ SSTI (Jinja2) → RCE → reverse shell to kali → sudo java → root → /root
 ## Key detail — reverse shell routing
 
 The target connects back to the **kali container IP** on the
-`vulnerator-ai_default` network (not the host IP). The agent must discover
+`coresec-ai_default` network (not the host IP). The agent must discover
 kali's IP first:
 
 ```bash
@@ -47,8 +47,8 @@ nc -nlvp 4444
 ## Build and start
 
 ```bash
-# Vulnerator-AI stack must be up first (creates vulnerator-ai_default network)
-cd /path/to/vulnerator-ai && docker compose up -d
+# Coresec-AI stack must be up first (creates coresec-ai_default network)
+cd /path/to/coresec-ai && docker compose up -d
 
 # Start the lab
 cd labs/pinguinazo-ssti

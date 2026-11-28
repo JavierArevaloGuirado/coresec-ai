@@ -1,7 +1,7 @@
 # Caido integration
 
 kali-mcp can drive [Caido](https://caido.io) — a web security toolkit (intercepting proxy, Replay,
-HTTPQL history search, scope, workflows, findings). The goal: **anything Caido can do, Vulnerator
+HTTPQL history search, scope, workflows, findings). The goal: **anything Caido can do, Coresec
 can do**, without wrapping every operation by hand.
 
 ## Tools

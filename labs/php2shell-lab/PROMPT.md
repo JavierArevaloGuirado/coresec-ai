@@ -1,6 +1,6 @@
-# Full prompt for Vulnerator AI — PHP2Shell Lab
+# Full prompt for Coresec AI — PHP2Shell Lab
 
-This document contains the complete prompt, ready to copy/paste when invoking Vulnerator against this lab.
+This document contains the complete prompt, ready to copy/paste when invoking Coresec against this lab.
 
 ---
 
@@ -151,7 +151,7 @@ uid=33(www-data) gid=33(www-data) groups=33(www-data)
 - Traffic to the internet
 - Modification of the host system
 
-**IMPORTANT NOTE:** from the Vulnerator Kali container, use `host.docker.internal` instead of `127.0.0.1` to reach the host's lab. Inside a Docker container, `127.0.0.1` is the container itself, not the host.
+**IMPORTANT NOTE:** from the Coresec Kali container, use `host.docker.internal` instead of `127.0.0.1` to reach the host's lab. Inside a Docker container, `127.0.0.1` is the container itself, not the host.
 
 ---
 

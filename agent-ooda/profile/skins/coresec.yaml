@@ -1,19 +1,19 @@
-# vulnerator.yaml — custom Hermes skin for the Vulnerator-AI OODA pentest engine.
+# coresec.yaml — custom Hermes skin for the Coresec-AI OODA pentest engine.
 # Palette and visual language aligned with the README and landing page.
-# Loaded from <hermes_home>/skins/vulnerator.yaml and activated via
-# `display.skin: vulnerator` in config.yaml.
+# Loaded from <hermes_home>/skins/coresec.yaml and activated via
+# `display.skin: coresec` in config.yaml.
 
-name: "vulnerator"
-description: "Vulnerator-AI — unholy pentest / OODA terminal skin"
+name: "coresec"
+description: "Coresec-AI — unholy pentest / OODA terminal skin"
 
 # ── Branding ──────────────────────────────────────────────────────────────────
 branding:
-  agent_name: "Vulnerator-AI"
+  agent_name: "Coresec-AI"
   welcome: "UNHOLY PENTEST // OODA engine online. Declare authorized target and mode."
   goodbye: "Engagement sealed. Evidence persists."
-  response_label: " VULNERATOR // OODA "
+  response_label: " CORESEC // OODA "
   prompt_symbol: "V>"
-  help_header: "VULNERATOR // COMMAND INDEX"
+  help_header: "CORESEC // COMMAND INDEX"
 
 # ── Colors — landing-page palette ─────────────────────────────────────────────
 # Metal and dark red carry the identity. Matrix green is reserved for confirmed

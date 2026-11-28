@@ -1,6 +1,6 @@
 # Design notes
 
-Deep-dive on how `vulnerator-ai` works internally: the OODA loop, how it compares to public OODA
+Deep-dive on how `coresec-ai` works internally: the OODA loop, how it compares to public OODA
 patterns, how evidence is persisted, and the web flank. The [README](../README.md) carries the
 usage-facing summary; this page is the detail.
 
@@ -79,7 +79,7 @@ The OODA has a **per-engagement findings store** that the handoff and the report
 - **Schema of a finding.** id, OODA phase, class/`technique_id` (ATT&CK), target
   (host/port/resource/ARN), status (hypothesis | partial | confirmed | discarded), evidence (command
   + returncode + verbatim output or reference to the artifact), confidence, timestamp, and for
-  changes in the account the `vulnerator-ai` tag + reversal command. The status aligns with the
+  changes in the account the `coresec-ai` tag + reversal command. The status aligns with the
   "hypothesis vs. confirmed finding" discipline from `SOUL.md`.
 - **Consumers.** `ooda-report-handoff` and `pentest-report` READ from the store instead of
   rebuilding from the conversation.

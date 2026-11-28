@@ -15,10 +15,10 @@ services:
     container_name: ubuntu-server-01
     hostname: ubuntu-server-01
 
-    # Shared network with the hermes-pentest stack: Vulnerator and Kali
+    # Shared network with the hermes-pentest stack: Coresec and Kali
     # reach the target by hostname (ubuntu-server-01) or IP.
     networks:
-      - vulnerator-ai
+      - coresec-ai
 
     stdin_open: true
     tty: true
@@ -38,6 +38,6 @@ services:
     restart: "no"
 
 networks:
-  vulnerator-ai:
+  coresec-ai:
     external: true
-    name: vulnerator-ai_default
+    name: coresec-ai_default

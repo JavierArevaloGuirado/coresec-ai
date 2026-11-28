@@ -4,7 +4,7 @@ Goal: have the "Screens" tab open the REAL Caido interface already INSIDE as a g
 without the login screen or the onboarding. Caido authenticates its SPA with the localStorage
 key ``CAIDO_AUTHENTICATION`` (a guest token); since the iframe loads Caido on another origin, the
 console cannot seed that localStorage (cross-origin). This proxy serves the Caido UI from
-vulnerator-web's OWN origin and INJECTS a ``<script>`` at the start of the ``<head>`` that
+coresec-web's OWN origin and INJECTS a ``<script>`` at the start of the ``<head>`` that
 seeds that token BEFORE the SPA starts. Result: the iframe opens straight into the
 HTTP history with the engagement traffic.
 

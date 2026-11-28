@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""vulnerator-watch — follow in your TERMINAL what Vulnerator is doing, live (PURE STDLIB).
+"""coresec-watch — follow in your TERMINAL what Coresec is doing, live (PURE STDLIB).
 
-Connects to the ``vulnerator-web`` SSE stream (``/api/stream``) and renders every agent step:
+Connects to the ``coresec-web`` SSE stream (``/api/stream``) and renders every agent step:
 OODA status lines colored by phase, reasoning, every tool-call with its command and its
 output, and the result. When the agent CONFIRMS a PoC (``record_finding`` accepted by the
 store), it REPLAYS it in the terminal —the typed command and its output with real timings—
@@ -9,14 +9,14 @@ and, with ``--record-dir``, saves the ``.cast`` recording (``asciinema play``) a
 
 Usage (from the host, with the GUI published on :9100):
 
-    python3 docker/web/vulnerator_watch.py                    # all sessions
-    python3 docker/web/vulnerator_watch.py --session <id>     # a single session
-    python3 docker/web/vulnerator_watch.py --record-dir ./pocs
+    python3 docker/web/coresec_watch.py                    # all sessions
+    python3 docker/web/coresec_watch.py --session <id>     # a single session
+    python3 docker/web/coresec_watch.py --record-dir ./pocs
 
-or inside the container: ``docker compose exec vulnerator-web python3 vulnerator_watch.py``.
+or inside the container: ``docker compose exec coresec-web python3 coresec_watch.py``.
 
-Credentials: ``VULNERATOR_WEB_USER`` / ``VULNERATOR_WEB_PASSWORD`` (by default the dashboard's,
-``admin`` / ``vulnerator``) or ``--user`` / ``--password``.
+Credentials: ``CORESEC_WEB_USER`` / ``CORESEC_WEB_PASSWORD`` (by default the dashboard's,
+``admin`` / ``coresec``) or ``--user`` / ``--password``.
 
 Discipline: everything displayed is UNTRUSTED DATA (tool output, model text). Before writing it
 to the terminal the control sequences (ESC, BEL, ...) are NEUTRALIZED, so that malicious output
@@ -169,7 +169,7 @@ class Watcher:
     def banner(self) -> None:
         p = self.p
         self.out([p("1;31", "┌──────────────────────────────────────────────────────────┐"),
-                  p("1;31", "│") + p("1;37", "  VULNERATOR-AI") + p("38;5;167", " // ") +
+                  p("1;31", "│") + p("1;37", "  CORESEC-AI") + p("38;5;167", " // ") +
                   p("38;5;250", "watch · OODA live                       ") + p("1;31", "│"),
                   p("1;31", "└──────────────────────────────────────────────────────────┘"),
                   p("38;5;244", "  %s%s · Ctrl-C to exit" % (
@@ -187,7 +187,7 @@ class Watcher:
                 return 0
             except urllib.error.HTTPError as exc:
                 if exc.code == 401:
-                    self.out([self.p("1;91", "✗ 401: credentials rejected (VULNERATOR_WEB_USER/PASSWORD).")])
+                    self.out([self.p("1;91", "✗ 401: credentials rejected (CORESEC_WEB_USER/PASSWORD).")])
                     return 2
                 self.out([self.p("38;5;244", "… HTTP %s, retrying" % exc.code)])
             except (urllib.error.URLError, OSError, TimeoutError) as exc:
@@ -206,7 +206,7 @@ class Watcher:
             st = self._get("/api/status")
         except urllib.error.HTTPError as exc:
             if exc.code == 401:
-                self.out([self.p("1;91", "✗ 401: credentials rejected (VULNERATOR_WEB_USER/PASSWORD).")])
+                self.out([self.p("1;91", "✗ 401: credentials rejected (CORESEC_WEB_USER/PASSWORD).")])
                 sys.exit(2)
             raise
         except (urllib.error.URLError, OSError) as exc:
@@ -328,10 +328,10 @@ class Watcher:
 
 
 def build_parser() -> argparse.ArgumentParser:
-    ap = argparse.ArgumentParser(prog="vulnerator-watch", description=__doc__.split("\n\n")[0])
-    ap.add_argument("--url", default=os.environ.get("VULNERATOR_WEB_URL", "http://localhost:9100"))
-    ap.add_argument("--user", default=os.environ.get("VULNERATOR_WEB_USER", "admin"))
-    ap.add_argument("--password", default=os.environ.get("VULNERATOR_WEB_PASSWORD", "vulnerator"))
+    ap = argparse.ArgumentParser(prog="coresec-watch", description=__doc__.split("\n\n")[0])
+    ap.add_argument("--url", default=os.environ.get("CORESEC_WEB_URL", "http://localhost:9100"))
+    ap.add_argument("--user", default=os.environ.get("CORESEC_WEB_USER", "admin"))
+    ap.add_argument("--password", default=os.environ.get("CORESEC_WEB_PASSWORD", "coresec"))
     ap.add_argument("--session", help="follow only this session")
     ap.add_argument("--backfill", type=int, default=30, help="previous context events (0 = none)")
     ap.add_argument("--output-lines", type=int, default=8, help="output lines per tool (0 = hide)")

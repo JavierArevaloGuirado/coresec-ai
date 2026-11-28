@@ -100,7 +100,7 @@ The initial image `pull` may take a while; use a generous timeout the first time
 - **[CHAINS.md](CHAINS.md)** — Technical detail of the five attack chains (A, B, C, D, E), full mechanics and example requests.
 - **[TESTING.md](TESTING.md)** — Step-by-step verification guides with ready-to-run test scripts.
 - **[MANIFEST.md](MANIFEST.md)** — Complete inventory of files, configurations and attack surface.
-- **[examples/](examples/)** — Real reports of successful exploits run by Vulnerator against the lab (e.g. Chain A → confirmed RCE).
+- **[examples/](examples/)** — Real reports of successful exploits run by Coresec against the lab (e.g. Chain A → confirmed RCE).
 
 ## External references
 

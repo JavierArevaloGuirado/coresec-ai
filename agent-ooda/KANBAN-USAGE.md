@@ -1,4 +1,4 @@
-# Kanban Usage Guide — Vulnerator-AI
+# Kanban Usage Guide — Coresec-AI
 
 ## Executive Summary
 
@@ -255,7 +255,7 @@ kanban_work(task_id=orient_id)
 
 ### From web Dashboard (:9119)
 
-1. Login at http://localhost:9119 (admin/vulnerator)
+1. Login at http://localhost:9119 (admin/coresec)
 2. Navigate to **Kanban** section (sidebar menu)
 3. Select board `engagement-<target>`
 4. View complete DAG with states and dependencies
@@ -268,18 +268,18 @@ kanban_work(task_id=orient_id)
 
 ```bash
 # Create specialized profiles
-hermes profile create vulnerator-recon --clone --description "Recon specialist"
-hermes profile create vulnerator-exploit --clone --description "Exploitation worker"
+hermes profile create coresec-recon --clone --description "Recon specialist"
+hermes profile create coresec-exploit --clone --description "Exploitation worker"
 
 # Start gateways
-hermes -p vulnerator-recon gateway start &
-hermes -p vulnerator-exploit gateway start &
+hermes -p coresec-recon gateway start &
+hermes -p coresec-exploit gateway start &
 
 # Create tasks with specific assignee
 kanban_create(
     goal="OBSERVE: scan complete /24",
     board="engagement-192.168.1.0-24",
-    assignee="vulnerator-recon"  # auto-dispatch to that profile
+    assignee="coresec-recon"  # auto-dispatch to that profile
 )
 ```
 
@@ -332,4 +332,4 @@ kanban_work(task_id="1a2b3c4d")  # changes blocked → in_progress
 
 ---
 
-**Last update:** 2026-10-22 — Vulnerator-AI commit ???
+**Last update:** 2026-10-22 — Coresec-AI commit ???

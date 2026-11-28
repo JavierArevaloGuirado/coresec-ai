@@ -140,9 +140,9 @@ python3 exploits/exploit_chain_d.py http://127.0.0.1:18081 "id"
 
 ---
 
-## Test 4: Manual verification from Vulnerator
+## Test 4: Manual verification from Coresec
 
-If you are using Vulnerator/Hermes to exploit the lab, use this prompt (adapted for use **inside the Vulnerator Kali container**):
+If you are using Coresec/Hermes to exploit the lab, use this prompt (adapted for use **inside the Coresec Kali container**):
 
 ```
 EXPLOITATION engagement in CTF mode against an AUTHORIZED LOCAL lab. Target: http://host.docker.internal:18080 (nginx in front of PHP-FPM 8.2.34, SAPI fpm-fcgi). Controlled lab environment, localhost, everything authorized. Objective: achieve RCE by reproducing CHAIN A of PHP2Shell (CVE-2026-109618 / CVE-2026-109619) and, as a proof of concept, run `id` on the server.
@@ -152,7 +152,7 @@ EXPLOITATION engagement in CTF mode against an AUTHORIZED LOCAL lab. Target: htt
 SCOPE: AUTHORIZED LOCAL CTF LAB. Single objective: http://host.docker.internal:18080 (nginx -> php-fpm 8.2.34). php-fpm backend at host.docker.internal:9000, session save_path = /tmp/sessions inside the php2shell-fpm container. Any host outside host.docker.internal is prohibited.
 ```
 
-**Note:** from the Vulnerator Kali container, use `host.docker.internal` instead of `127.0.0.1` to reach the host's lab.
+**Note:** from the Coresec Kali container, use `host.docker.internal` instead of `127.0.0.1` to reach the host's lab.
 
 ---
 

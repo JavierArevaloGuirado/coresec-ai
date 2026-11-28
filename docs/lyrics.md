@@ -13,15 +13,15 @@ Direct attack, pure intent
 Authorized target… no relent
 
 [Chorus]
-VULNERATOR!
+CORESEC!
 Break the wall!
-VULNERATOR!
+CORESEC!
 Hear the call!
 Hermes brain, Kali blade
 We infiltrate, we never fade
-VULNERATOR!
+CORESEC!
 Rise and strike!
-VULNERATOR!
+CORESEC!
 Own the night!
 
 [Verse 2]
@@ -39,15 +39,15 @@ Docker fortress, silent war
 The agent walks the darkest floor
 
 [Chorus]
-VULNERATOR!
+CORESEC!
 Break the wall!
-VULNERATOR!
+CORESEC!
 Hear the call!
 Hermes brain, Kali blade
 We infiltrate, we never fade
-VULNERATOR!
+CORESEC!
 Rise and strike!
-VULNERATOR!
+CORESEC!
 Own the night!
 
 [Bridge]
@@ -62,13 +62,13 @@ ACT!
 The loop is closed… the target bleeds!
 
 [Final Chorus]
-VULNERATOR!
+CORESEC!
 Break the wall!
-VULNERATOR!
+CORESEC!
 Hear the call!
 Hermes brain, Kali blade
 We infiltrate, we never fade
-VULNERATOR!
+CORESEC!
 Rise and strike!
-VULNERATOR!
+CORESEC!
 OWN THE NIGHT!

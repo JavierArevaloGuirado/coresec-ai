@@ -303,7 +303,7 @@ def to_asciicast(poc: dict[str, Any], width: int = 120, height: int = 34) -> str
     header = {
         "version": 2, "width": width, "height": height,
         "timestamp": int(poc.get("ts") or 0),
-        "title": "Vulnerator-AI PoC: %s" % poc["finding"]["title"],
+        "title": "Coresec-AI PoC: %s" % poc["finding"]["title"],
         "env": {"TERM": "xterm-256color", "SHELL": "/bin/sh"},
     }
     lines = [json.dumps(header, ensure_ascii=False)]
